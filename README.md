@@ -14,6 +14,10 @@ The sample is intentionally small, and the lexical index is not a semantic embed
 ## Guides
 
 - [How to run](docs/how-to-run.md): PowerShell setup, examples, optional Azure and CSV configuration, and tests.
+- [Demo walkthrough](docs/demo-module/README.md): screenshots and a step-by-step explanation of the working UI, backend, search, and filters.
+- [Frozen Module 0 checkpoint](checkpoints/module-0/README.md): an independently runnable copy of the initial app.
+- [Documentation site](docs/project-practices.md): local MkDocs preview and GitHub Pages publishing.
+- [Agent change log](docs/agent-changelog.md): reviewable records of agent-authored changes.
 - [Learning path](docs/learning-path.md): RAG, structured lookup, tool calling, and next steps.
 - [Dataset choice](docs/dataset-choice.md): the selected Kaggle dataset and its download command.
 - [Model providers and costs](docs/model-providers.md): local and hosted choices, privacy, and cost controls.

@@ -2,6 +2,12 @@
 
 This guide explains the implemented tutorial and future learning goals. The app currently loads demo or mapped CSV data, performs local TF-IDF keyword retrieval and deterministic filtering, and optionally generates an answer with Azure or Ollama. The default extracts excerpts without an LLM. See [How to run](how-to-run.md). You can use your existing Python knowledge throughout.
 
+Start with the illustrated [demo walkthrough](demo-module/README.md) to follow the actual code and screenshots. The separately labeled [next-phase plan](demo-module/05-next-phase.md) proposes a minimal Azure and LangChain RAG slice while preserving the no-key demo; decisions about embeddings, indexes, deployments, citations, privacy, and cost are still open.
+
+The independent [Module 0 checkpoint](checkpoint.md) preserves the initial app
+and fictional dataset even as the root app evolves. Larger datasets are shared
+outside checkpoints rather than copied into each learning stage.
+
 ## 1. Understand the problem and data
 
 The goal is to explore answering questions about an e-commerce product catalog. Start by confirming the chosen download in [Dataset choice](dataset-choice.md), then inspect its files, format, column names, data quality, license, and terms before designing an importer. Do not assume it has any particular fields. Decide which fields are useful as searchable text and which should be retained as metadata.
@@ -10,7 +16,7 @@ The goal is to explore answering questions about an e-commerce product catalog. 
 
 ## 2. Learn the RAG flow
 
-An LLM generates text from input; it does not automatically know the contents of a local dataset. Retrieval-augmented generation (RAG) retrieves relevant source material and supplies it to the model along with the question. One common approach uses embeddings for similarity search:
+An LLM generates text from input; it does not automatically know the contents of a local dataset. Retrieval-augmented generation (RAG) retrieves relevant source material and supplies it to the model along with the question. One common approach uses embeddings for similarity search, but lexical retrieval followed by generation is also RAG:
 
 1. **Prepare:** Convert suitable records into searchable text, retaining identifiers and useful metadata. Split long text into chunks if appropriate.
 2. **Embed and index:** An embedding model converts text into numerical vectors. Store those vectors and their source references in a local index.
@@ -34,7 +40,7 @@ With Azure or Ollama configured, the explicit RAG path is:
 
 ```text
 Question -> application searches product index -> relevant product text
-         -> application sends question + retrieved text to model -> grounded answer
+         -> application sends question + retrieved text to model -> answer to check against sources
 ```
 
 In this flow the application calls retrieval itself; the model sees the question and retrieved text but does not choose to call a search tool. By default, the app stops after retrieval and displays excerpts instead of calling a model, so that mode is **not** generative RAG. The implemented TF-IDF similarity search uses word overlap rather than learned semantic embeddings, and can miss synonyms. By contrast, a structured filter can return all records matching a defined condition, while a similarity search ranks relevant-looking results and is not a reliable way to find every product on sale. A filter and RAG can also be combined when a question genuinely needs both.
@@ -92,3 +98,7 @@ Use the interface to submit questions, display answers and sources, and observe 
 Add focused tests, document actual setup and run commands, and check that another clean local environment can reproduce the workflow. Review privacy, provider costs, data licensing, and error handling. Basic SQL can be learned when a concrete persistence need arises; a SQL database is not assumed.
 
 Docker packages an application and its runtime into an image that runs as a container. Learn it after the local workflow works; decide then whether containerizing the API, client, or supporting services is useful. Docker is not currently configured or required.
+
+## Next phase: minimal Azure and LangChain RAG (planned)
+
+The existing optional Azure generation path is already a basic RAG flow over TF-IDF results; LangChain, embedding selection, improved evidence handling, and a live Azure check are future work. The [next-phase plan](demo-module/05-next-phase.md) separates concrete checkpoints from open decisions on provider deployment, embeddings and index, citations, safety, and cost. Preserve extractive mode as a no-key baseline, and obtain an explicit choice before transmitting real dataset content or making paid calls.
