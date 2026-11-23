@@ -2,6 +2,10 @@
 
 This guide explains the implemented tutorial and future learning goals. The app currently loads demo or mapped CSV data, performs local TF-IDF keyword retrieval and deterministic filtering, and optionally generates an answer with Azure or Ollama. The default extracts excerpts without an LLM. See [How to run](how-to-run.md). You can use your existing Python knowledge throughout.
 
+For the proposed, beginner-friendly scope and finish line for the first
+generative app, see the [Module 1 charter](module-1-charter.md). It distinguishes
+the working features from the steps that still need to be learned and verified.
+
 Start with the illustrated [demo walkthrough](demo-module/README.md) to follow the actual code and screenshots. The separately labeled [next-phase plan](demo-module/05-next-phase.md) proposes a minimal Azure and LangChain RAG slice while preserving the no-key demo; decisions about embeddings, indexes, deployments, citations, privacy, and cost are still open.
 
 The independent [Module 0 checkpoint](checkpoint.md) preserves the initial app

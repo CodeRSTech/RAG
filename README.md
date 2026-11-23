@@ -19,6 +19,7 @@ The sample is intentionally small, and the lexical index is not a semantic embed
 - [Documentation site](docs/project-practices.md): local MkDocs preview and GitHub Pages publishing.
 - [Agent change log](docs/agent-changelog.md): reviewable records of agent-authored changes.
 - [Learning path](docs/learning-path.md): RAG, structured lookup, tool calling, and next steps.
+- [Module 1 charter](docs/module-1-charter.md): the proposed beginner-friendly path to an inspectable LLM-backed answer.
 - [Dataset choice](docs/dataset-choice.md): the selected Kaggle dataset and its download command.
 - [Model providers and costs](docs/model-providers.md): local and hosted choices, privacy, and cost controls.
 

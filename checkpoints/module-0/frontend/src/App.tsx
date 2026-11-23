@@ -1,0 +1,121 @@
+import { useEffect, useState, type FormEvent } from "react";
+
+type Product = {
+  id: string;
+  name: string;
+  description: string;
+  category: string | null;
+  price: string | null;
+  on_sale: boolean | null;
+};
+type Catalog = { label: string; count: number; fields: string[]; mode: "extractive" | "azure" | "ollama" };
+type Answer = { answer: string; mode: string; sources: Product[] };
+type ProductList = { products: Product[]; total: number };
+
+async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, init);
+  if (!response.ok) {
+    const body: unknown = await response.json().catch(() => null);
+    const detail = typeof body === "object" && body !== null && "detail" in body ? body.detail : null;
+    throw new Error(typeof detail === "string" ? detail : `Request failed (${response.status}). Check the backend.`);
+  }
+  return response.json() as Promise<T>;
+}
+
+function ProductCards({ products }: { products: Product[] }) {
+  if (!products.length) return <p className="text-sm text-slate-400">No products found.</p>;
+  return <ul className="space-y-3">{products.map((product) => (
+    <li key={product.id} className="rounded-lg border border-slate-700 bg-slate-900 p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <strong>{product.name}</strong><span className="text-xs text-cyan-300">[{product.id}]</span>
+      </div>
+      <p className="mt-1 text-sm text-slate-300">{product.description}</p>
+      <p className="mt-2 text-xs text-slate-400">
+        {[product.category, product.price !== null ? `Price: ${product.price}` : null,
+          product.on_sale === true ? "On sale" : null].filter(Boolean).join(" · ")}
+      </p>
+    </li>
+  ))}</ul>;
+}
+
+export default function App() {
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [products, setProducts] = useState<ProductList | null>(null);
+  const [category, setCategory] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [sale, setSale] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    request<Catalog>("/api/catalog").then(setCatalog).catch((err: Error) => setError(err.message));
+  }, []);
+
+  async function ask(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true); setError(""); setAnswer(null);
+    try {
+      setAnswer(await request<Answer>("/api/ask", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      }));
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not ask the question."); }
+    finally { setBusy(false); }
+  }
+
+  async function filter(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true); setError(""); setProducts(null);
+    const params = new URLSearchParams();
+    if (category.trim()) params.set("category", category.trim());
+    if (maxPrice.trim()) params.set("max_price", maxPrice.trim());
+    if (sale) params.set("on_sale", "true");
+    try { setProducts(await request<ProductList>(`/api/products?${params}`)); }
+    catch (err) { setError(err instanceof Error ? err.message : "Could not filter products."); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <main className="mx-auto max-w-6xl px-5 py-10">
+      <p className="text-sm font-bold uppercase tracking-widest text-cyan-300">Local-first learning project</p>
+      <h1 className="mt-3 text-4xl font-bold">Explore a product catalog</h1>
+      <p className="mt-3 max-w-3xl text-slate-300">Compare explicit text retrieval with exact product filters. Inspect the sources instead of assuming an answer is correct.</p>
+      <div className="mt-5 rounded-lg border border-slate-700 bg-slate-900 p-4 text-sm">
+        {catalog ? <><strong>{catalog.label}</strong> · {catalog.count} products · {catalog.mode === "extractive"
+          ? "Extractive mode: no LLM is generating answers"
+          : `${catalog.mode === "azure" ? "Azure" : "Ollama"} generation enabled`}</> : "Connecting to backend..."}
+      </div>
+      {error && <p role="alert" className="mt-4 rounded-lg border border-red-500 bg-red-950 p-4 text-red-100">{error}</p>}
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
+          <h2 className="text-xl font-semibold">Ask about products</h2>
+          <p className="mt-2 text-sm text-slate-400">The app searches product text first. In extractive mode it shows matching excerpts; Azure or Ollama can optionally generate an answer.</p>
+          <form onSubmit={ask} className="mt-4 space-y-3">
+            <label htmlFor="question" className="block text-sm">Your question</label>
+            <input id="question" className="w-full" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={500} required placeholder="Which products help organize my desk?" />
+            <button disabled={busy || !catalog} className="bg-cyan-300 text-slate-950">Search and answer</button>
+          </form>
+          <p className="mt-4 text-xs text-slate-400">Try: desk organizer · reusable travel mug · laptop backpack</p>
+          {answer && <div className="mt-6 space-y-4">
+            <div><h3 className="font-semibold">Answer <span className="text-xs font-normal text-slate-400">({answer.mode})</span></h3>
+              <p className="mt-2 whitespace-pre-wrap text-sm text-slate-200">{answer.answer}</p></div>
+            <div><h3 className="mb-2 font-semibold">Retrieved sources</h3><ProductCards products={answer.sources} /></div>
+          </div>}
+        </section>
+        <section className="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
+          <h2 className="text-xl font-semibold">Filter products</h2>
+          <p className="mt-2 text-sm text-slate-400">These are deterministic filters, not an LLM tool call. Results with unknown values are excluded from that filter.</p>
+          <form onSubmit={filter} className="mt-4 space-y-3">
+            <label className="block text-sm">Exact category<input className="mt-1 block w-full" value={category} onChange={(e) => setCategory(e.target.value)} disabled={!catalog?.fields.includes("category")} placeholder="e.g. Office" /></label>
+            <label className="block text-sm">Maximum price<input className="mt-1 block w-full" type="number" min="0" step="any" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} disabled={!catalog?.fields.includes("price")} placeholder="e.g. 25" /></label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={sale} onChange={(e) => setSale(e.target.checked)} disabled={!catalog?.fields.includes("on_sale")} /> Only products on sale</label>
+            <button disabled={busy || !catalog} className="bg-slate-200 text-slate-950">Apply filters</button>
+          </form>
+          {products && <div className="mt-6"><h3 className="mb-2 font-semibold">Results ({products.total}{products.total > 50 ? ", showing first 50" : ""})</h3><ProductCards products={products.products} /></div>}
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,7 @@
+id,name,description,category,price,on_sale
+desk-organizer,Desk Organizer,Wooden desk organizer with compartments for pens and office supplies,Office,24.99,true
+desk-lamp,Adjustable Desk Lamp,LED desk lamp with adjustable brightness for reading and office work,Office,32.50,false
+travel-mug,Insulated Travel Mug,Reusable insulated mug keeps coffee warm while commuting,Kitchen,18.00,true
+water-bottle,Stainless Water Bottle,Reusable stainless steel water bottle for travel and exercise,Outdoors,21.00,false
+backpack,Everyday Backpack,Lightweight backpack with padded laptop compartment for commuting,Outdoors,49.00,true
+notebook,Reusable Notebook,Reusable notebook for writing notes at work or school,Office,15.00,false

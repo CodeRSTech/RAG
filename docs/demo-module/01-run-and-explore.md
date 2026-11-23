@@ -2,46 +2,61 @@
 
 [Module index](README.md) | Next: [Follow a question](02-question-flow.md)
 
-## Start the backend and frontend
+## Start the Backend + Frontend
 
-In the first PowerShell window, from the project root:
+Run both servers from the project root, each in its own terminal window.
+They are intended for local learning, not an authenticated public deployment.
+
+Start the backend using:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-In a second PowerShell window, from the same project root:
+Start the frontend in a second terminal using:
 
 ```powershell
 Set-Location frontend
 npm.cmd run dev
 ```
 
-Open the local address printed by Vite (normally `http://127.0.0.1:5173`). Keep both windows open; press Ctrl+C in each to stop them. Vite forwards `/api` requests to the backend at `127.0.0.1:8000`. FastAPI's interactive endpoint documentation is at `http://127.0.0.1:8000/docs`. These servers are for local learning, not an authenticated public deployment.
+???+ question "Which address should I open?"
 
-The React homepage is served by Vite, not FastAPI. Opening `http://127.0.0.1:8000/` returns HTTP 404 with `{"detail":"Not Found"}` because the backend has no `/` route. Use the Vite address for the UI, or `/docs` on port 8000 for the API documentation.
+    Open the local address printed by Vite (normally
+    `http://127.0.0.1:5173`). Vite serves the React interface and forwards
+    `/api` requests to FastAPI at `127.0.0.1:8000`. If port 5173 is occupied,
+    Vite may print a different port; use the address it prints.
 
-### Port 8000 is already in use
+    FastAPI's interactive API documentation is at
+    `http://127.0.0.1:8000/docs`. The backend does not serve the React
+    homepage, so opening `http://127.0.0.1:8000/` returns HTTP 404.
 
-On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in PowerShell:
+??? warning "Port 8000 is already in use"
 
-```powershell
-Get-NetTCPConnection -LocalPort 8000 -State Listen |
-    Select-Object LocalAddress, LocalPort, OwningProcess
-Get-Process -Id <OwningProcess>
-```
+    On Windows, `WinError 10048` means another process is already listening on
+    the requested address and port. Identify it before deciding whether to
+    stop it:
 
-Replace `<OwningProcess>` with the PID from the first command. If it is your existing backend, use it or stop it with Ctrl+C in its terminal before restarting. If it is another application, decide whether to stop it; do not terminate a process without identifying it first. You can also start the backend with `--port 8001`, but the frontend will still send API requests to port 8000 unless you change the proxy target in `frontend\vite.config.ts` and restart Vite.
+    ```powershell
+    Get-NetTCPConnection -LocalPort 8000 -State Listen |
+        Select-Object LocalAddress, LocalPort, OwningProcess
+    Get-Process -Id <OwningProcess>
+    ```
 
-If you see a startup error about a catalog, provider, or missing package, read the backend terminal error and check the configuration below. The UI displays request errors; it does not silently switch providers.
+    Replace `<OwningProcess>` with the PID shown by the first command. If the
+    listener is your existing backend, use it or stop it with Ctrl+C in its
+    terminal. Do not terminate an unidentified process. You can run FastAPI on
+    port 8001, but Vite will still proxy to port 8000 unless you update
+    `frontend\vite.config.ts` and restart Vite.
 
+For dependency installation, stopping the servers, and other troubleshooting,
+see [How to run](../how-to-run.md). No Azure key is needed for the default
+demo. The screenshots below show the fictional demo catalog, not the selected
+Kaggle data.
 
-
-## Two local servers
-
-If the servers are already running, use the address Vite printed in its terminal. In this session the frontend was at `http://127.0.0.1:5174/`; Vite can choose a different port if its preferred one is occupied. The browser requests the React page from Vite, while Vite forwards API requests to FastAPI on port 8000. FastAPI's `/docs` is interactive API documentation, not the React homepage.
-
-For installing dependencies, starting both servers, stopping them, and troubleshooting ports, follow [How to run](../how-to-run.md). No Azure key is needed for the default demo. The screenshots below show the fictional demo catalog, not the selected Kaggle data.
+If startup fails, check the backend terminal for catalog, provider, or missing
+package errors. The UI displays request errors; it does not silently switch
+providers.
 
 ![Initial product demo showing the six-product demo catalog in extractive mode and the question and filter forms](images/demo-start.png)
 

@@ -1,0 +1,74 @@
+site_name: Product RAG Tutorial
+site_description: A local-first learning path for retrieval and RAG
+repo_url: https://github.com/CodeRSTech/RAG_Tutorial
+repo_name: CodeRSTech/RAG_Tutorial
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: slate
+      primary: black
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - scheme: default
+      primary: orange
+      accent: deep-orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            show_source: true
+            show_root_heading: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences
+
+nav:
+  - Start here:
+      - Home: index.md
+      - Run the app: how-to-run.md
+  - Module 0 walkthrough:
+      - Overview: demo-module/README.md
+      - Run and explore: demo-module/01-run-and-explore.md
+      - Follow a question: demo-module/02-question-flow.md
+      - Catalog and filters: demo-module/03-catalog-and-filters.md
+      - Configuration and tests: demo-module/04-configuration-and-tests.md
+      - Proposed next phase: demo-module/05-next-phase.md
+  - Learning:
+      - Learning path: learning-path.md
+      - Module 1 charter: module-1-charter.md
+      - Dataset choice: dataset-choice.md
+      - Model providers and costs: model-providers.md
+  - Reference:
+      - Frozen checkpoint: checkpoint.md
+      - API reference: api-reference.md
+      - Documentation and project practices: project-practices.md
+      - Agent change log: agent-changelog.md

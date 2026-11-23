@@ -8,9 +8,9 @@ root app. See its
 [README](https://github.com/CodeRSTech/RAG_Tutorial/blob/master/checkpoints/module-0/README.md)
 for complete setup, configuration, tests, and limitations.
 
-From the repository root in Windows PowerShell, create a separate environment:
+From the repository root in Windows terminal, create a separate environment:
 
-```powershell
+```shell
 Set-Location .\checkpoints\module-0
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -21,7 +21,7 @@ Set-Location ..
 
 In the checkpoint directory, start the no-key backend:
 
-```powershell
+```shell
 .\.venv\Scripts\python.exe -m uvicorn backend.demo:app --host 127.0.0.1 --port 8000
 ```
 

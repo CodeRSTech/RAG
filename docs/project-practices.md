@@ -2,10 +2,10 @@
 
 ## Build the site locally
 
-From the repository root in Windows PowerShell, create a Python 3.12 environment
+From the repository root in Windows terminal, create a Python 3.12 environment
 if needed, then install the separate documentation dependencies:
 
-```powershell
+```shell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-docs.txt
 .\.venv\Scripts\python.exe -m mkdocs serve
@@ -14,7 +14,7 @@ py -3.12 -m venv .venv
 Open the address printed by MkDocs and stop it with Ctrl+C. To check a static
 build, including warnings treated as errors:
 
-```powershell
+```shell
 .\.venv\Scripts\python.exe -m mkdocs build --strict
 ```
 
@@ -23,6 +23,42 @@ the site theme and navigation; mkdocstrings reads selected Python docstrings
 for the [API reference](api-reference.md). Keep guides and docstrings aligned
 with actual behavior. The site source is `docs`, with navigation and plugins
 configured in `mkdocs.yml`.
+
+## Theme and Markdown features
+
+The site opens in Material's dark `slate` palette. The theme toggle switches to
+the light palette; Material remembers the reader's selection in their browser.
+Top-level navigation groups appear as tabs, and the Home page is the index for
+the **Start here** section.
+
+The `admonition` extension is already enabled, so Material styles labeled
+callouts such as notes and warnings. `pymdownx.details` adds collapsible
+callouts: use `!!!` for an always-visible callout, `???` for one that starts
+collapsed, or `???+` for one that starts expanded. For example:
+
+```markdown
+!!! note "A useful distinction"
+    The label and indented body become a styled callout.
+
+??? tip "More detail"
+    Readers can expand this callout when they want the extra explanation.
+```
+
+`pymdownx.tabbed` supports alternate-style content tabs. Put each tab heading
+at the same indentation level, then indent that tab's content beneath it:
+
+```markdown
+=== "Windows"
+    Use the PowerShell commands in this guide.
+
+=== "Other platforms"
+    Adapt the command for your shell and environment.
+```
+
+The remaining Markdown extensions support fenced code blocks with syntax
+highlighting, inline code highlighting, tables, document anchors, and
+attributes or Markdown content inside HTML blocks. These extensions are
+available to authors; they do not alter existing page content automatically.
 
 ## GitHub Pages
 

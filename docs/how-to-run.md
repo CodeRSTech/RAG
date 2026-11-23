@@ -1,13 +1,13 @@
 # How to run
 
-These commands use PowerShell on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The application uses fictional demo products by default; no model, cloud account, credentials, or downloaded Kaggle data are needed for that mode.
+These commands use terminal on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The application uses fictional demo products by default; no model, cloud account, credentials, or downloaded Kaggle data are needed for that mode.
 
 ## 1. Install dependencies
 
-In PowerShell, from the project root, create the environment if it does not
+In terminal, from the project root, create the environment if it does not
 already exist and install the dependencies:
 
-```powershell
+```shell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Set-Location frontend
@@ -15,19 +15,19 @@ npm.cmd ci
 Set-Location ..
 ```
 
-Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the PowerShell `npm.ps1` execution-policy restriction.
+Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the terminal `npm.ps1` execution-policy restriction.
 
 ## 2. Start the backend and frontend
 
-In the first PowerShell window, from the project root:
+In the first terminal window, from the project root:
 
-```powershell
+```shell
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-In a second PowerShell window, from the same project root:
+In a second terminal window, from the same project root:
 
-```powershell
+```shell
 Set-Location frontend
 npm.cmd run dev
 ```
@@ -38,9 +38,9 @@ The React homepage is served by Vite, not FastAPI. Opening `http://127.0.0.1:800
 
 ### Port 8000 is already in use
 
-On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in PowerShell:
+On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in terminal:
 
-```powershell
+```shell
 Get-NetTCPConnection -LocalPort 8000 -State Listen |
     Select-Object LocalAddress, LocalPort, OwningProcess
 Get-Process -Id <OwningProcess>
@@ -62,7 +62,7 @@ You can keep using extractive mode with no Azure key. For generated answers, cre
 
 Copy the placeholder template from the project root:
 
-```powershell
+```shell
 Copy-Item .env.example .env
 ```
 
@@ -86,7 +86,7 @@ Alternatively, if you have installed and started Ollama and downloaded a suitabl
 
 The chosen Kaggle download was not present at `data\ecommerce` when inspected. See [Dataset choice](dataset-choice.md) to check or download it. List filenames and inspect only the CSV header before mapping fields; for a single CSV file, for example:
 
-```powershell
+```shell
 Get-Content .\data\ecommerce\YOUR_FILE.csv -TotalCount 1
 ```
 
@@ -111,7 +111,7 @@ Restart the backend after changing the file or mapping. Delete the `CATALOG_*` s
 
 From the project root:
 
-```powershell
+```shell
 .\.venv\Scripts\python.exe -m pytest -q
 Set-Location frontend
 npm.cmd run build
