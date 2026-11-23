@@ -4,6 +4,7 @@
 
 - The owner is proficient in Python but new to RAG, FastAPI, LangChain, frontend frameworks, and beyond-basic SQL. Explain new concepts and design decisions progressively, with concrete examples and concise reasoning; do not teach Python basics.
 - Keep learning material friendly to someone who knows programming but is new to RAG and the surrounding web/model concepts: define unfamiliar terms before relying on them, show the data flow with concrete examples, and distinguish implemented behavior from proposals.
+- Write tutorial articles in the spirit of high-quality learning sites: begin with what the reader will do or understand, introduce one manageable concept at a time, show a concrete example before adding abstractions, and end sections with a small check or useful next step. Keep prose scannable and approachable; do not copy another site's wording or assume interactive exercises, editors, or live services exist when they do not.
 - Work in small, verifiable stages. Distinguish what already exists from a proposal, and update the relevant learning documentation when implementation changes the actual workflow.
 - Do not invent application files, dataset columns, commands, or features. Inspect the repository and a small sample or schema before depending on them; avoid dumping dataset records or credentials into logs or chat.
 - Use comments to make learning code understandable and explain non-obvious logic and design decisions, without commenting on obvious syntax or actions.
@@ -15,6 +16,7 @@
 - Update the relevant learning and run guides in the same change whenever behavior, configuration, or the actual workflow changes; distinguish implemented behavior from plans.
 - Avoid line-by-line narration of obvious operations. Review nearby comments and documentation when behavior changes, and correct or remove stale explanations rather than leaving contradictions.
 - Before finishing a change, check whether it affects the root README, the relevant learning/run/API guides, Copilot instructions, tests, or CI. Update the surfaces affected by changed behavior or setup; do not edit unrelated docs just to satisfy a checklist.
+- Put unsolicited suggestions, optional enhancements, and open project ideas in the root `copilot-thinks.md`; keep them clearly labeled as proposals, not implemented behavior. Do not mix them into learner-facing guides or implement them unless requested.
 
 ## Direction
 

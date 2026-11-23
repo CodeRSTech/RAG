@@ -1,6 +1,6 @@
 # 4. Configuration, tests, and limits
 
-[Module index](README.md) | Previous: [Catalog and filters](03-catalog-and-filters.md) | Next: [Next phase](05-next-phase.md)
+[Module index](README.md) | Previous: [Catalog and filters](03-catalog-and-filters.md) | Next: [Moving to Module 1](05-next-phase.md)
 
 ## Modes and configuration
 

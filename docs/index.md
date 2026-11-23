@@ -17,6 +17,8 @@ features.
 - Follow the [learning path](learning-path.md) and read the
   [dataset](dataset-choice.md) and [provider](model-providers.md) guidance
   before using real data or hosted models.
+- Preview the proposed [Module 1 lessons](module-1-charter.md#planned-lessons):
+  compare excerpts with an optional generated recommendation and its sources.
 
 The walkthrough's source links point to the repository's `master` branch.
 They show that branch's current code, which may differ from a deployed site's

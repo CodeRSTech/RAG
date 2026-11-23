@@ -5,6 +5,53 @@ decisions, and verification. It is not a complete project release history.
 Entries do not attribute pre-existing user changes to an agent and must not
 contain credentials or private data.
 
+## 2026-11-23: Module 1 learning path foundation
+
+- Aligned the learning path and Module 0 transition with the existing
+  Azure-first, no-key-compatible Module 1 charter instead of presenting
+  embeddings or LangChain as prerequisites.
+- Added a proposed lesson sequence with prerequisites, concrete checks,
+  optional hosted use, evidence limitations, and tentative later outcomes.
+  The lessons remain a blueprint; application behavior was not changed.
+- Verification: `.venv\Scripts\python.exe -m mkdocs build --strict` and
+  `git diff --check` passed; generated Module 1 links and new section anchors
+  were checked. No live provider calls were made.
+
+## 2026-11-23: Tutorial article writing standard
+
+- Added Copilot guidance for outcome-first, progressive, example-led tutorials
+  with small learner checks, inspired by the user's named learning sites.
+- Kept the standard focused on teaching practices rather than copying another
+  site's content or promising interactive features the project does not have.
+- Verification: `.venv\Scripts\python.exe -m mkdocs build --strict` and
+  `git diff --check` passed.
+
+## 2026-11-23: Copilot suggestion inbox
+
+- Added root `copilot-thinks.md` for optional project and portfolio ideas,
+  separate from the learner-facing MkDocs site.
+- Added a proposed structure for keeping future modules small and
+  checkpoint-driven, with explicit prerequisites and out-of-scope topics.
+- Captured a candidate progression from an Azure-backed product
+  recommendation toward a multi-turn ecommerce conversation and bounded
+  catalog actions; these later modules remain proposals.
+- Added Copilot guidance to keep unsolicited recommendations in that file,
+  clearly marked as proposals, and not implement them without a request.
+- Recorded the documentation and portfolio suggestions already discussed;
+  no application behavior changed.
+- Verification: `.venv\Scripts\python.exe -m mkdocs build --strict` passed.
+  The root suggestions file remains outside the learner-facing site navigation.
+
+## 2026-11-23: Azure-first learning direction
+
+- Updated the proposed Module 1 charter to explain Ollama at a beginner level
+  and focus the first hosted exercise on an optional Azure-backed product
+  recommendation over fictional catalog data.
+- Clarified local-versus-hosted model behavior, privacy and possible cost, and
+  preserved the no-key learning path. Later chatbot modules remain proposals.
+- Verification: `.venv\Scripts\python.exe -m mkdocs build --strict` passed,
+  and the updated charter returned HTTP 200 from local `mkdocs serve`.
+
 ## 2026-11-23: Beginner-friendly Module 1 charter
 
 - Added a proposed charter that explains the existing retrieval-plus-generation

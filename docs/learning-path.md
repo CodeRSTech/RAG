@@ -2,31 +2,62 @@
 
 This guide explains the implemented tutorial and future learning goals. The app currently loads demo or mapped CSV data, performs local TF-IDF keyword retrieval and deterministic filtering, and optionally generates an answer with Azure or Ollama. The default extracts excerpts without an LLM. See [How to run](how-to-run.md). You can use your existing Python knowledge throughout.
 
-For the proposed, beginner-friendly scope and finish line for the first
-generative app, see the [Module 1 charter](module-1-charter.md). It distinguishes
-the working features from the steps that still need to be learned and verified.
-
-Start with the illustrated [demo walkthrough](demo-module/README.md) to follow the actual code and screenshots. The separately labeled [next-phase plan](demo-module/05-next-phase.md) proposes a minimal Azure and LangChain RAG slice while preserving the no-key demo; decisions about embeddings, indexes, deployments, citations, privacy, and cost are still open.
+Start with the illustrated [Module 0 walkthrough](demo-module/README.md) to
+follow the actual code and screenshots. Then use the proposed
+[Module 1 charter](module-1-charter.md) for a lesson-by-lesson path from
+extractive results to an optional model-generated recommendation. Its lessons
+and finish line describe work still to be completed, not a finished course.
+The [next-phase page](demo-module/05-next-phase.md) connects the walkthrough
+to that charter.
 
 The independent [Module 0 checkpoint](checkpoint.md) preserves the initial app
 and fictional dataset even as the root app evolves. Larger datasets are shared
 outside checkpoints rather than copied into each learning stage.
 
-## 1. Understand the problem and data
+## Proposed module progression
 
-The goal is to explore answering questions about an e-commerce product catalog. Start by confirming the chosen download in [Dataset choice](dataset-choice.md), then inspect its files, format, column names, data quality, license, and terms before designing an importer. Do not assume it has any particular fields. Decide which fields are useful as searchable text and which should be retained as metadata.
+| Stage | Learner outcome | Status and boundary |
+| --- | --- | --- |
+| Module 0 | Run the no-key demo and trace a question through its UI, API, and local search. | [Walkthrough](demo-module/README.md) and [independent checkpoint](checkpoint.md) exist. |
+| Module 1 | Compare copied catalog excerpts with a model-generated recommendation and check the answer against its sources. | [Charter and lesson sequence](module-1-charter.md) are proposed; the optional model paths already exist, but the complete learning module and its evidence checks are not yet finished. |
+| Later: conversation | Explore how a shopping conversation can carry context across turns. | A possible future module; scope, storage, and behavior are undecided. The current question endpoint is single-turn. |
+| Later: catalog actions | Explore bounded catalog actions initiated through the UI. | A possible future module; allowed actions, model involvement, and safeguards are undecided. Existing filters are direct, deterministic lookups, not model-directed actions. |
+
+These are learning outcomes, not a schedule or a promise of implementation.
+The topics below are a reference map rather than a required order of modules.
+
+## Understand the problem and data
+
+The goal is to explore answering questions about an e-commerce product catalog.
+Start with the fictional catalog in Module 0. Real data is not a Module 1
+prerequisite. Before using the selected download, confirm it exists as
+described in [Dataset choice](dataset-choice.md), then inspect its files,
+format, column names, data quality, license, and terms before designing an
+importer. Do not assume it has any particular fields. Decide which fields are
+useful as searchable text and which should be retained as metadata.
 
 **Checkpoint:** Explain what a product record represents and identify a few questions the available data can actually answer. Do not assume the dataset provides inventory, current prices, or facts it does not contain.
 
-## 2. Learn the RAG flow
+## Learn the RAG flow
 
-An LLM generates text from input; it does not automatically know the contents of a local dataset. Retrieval-augmented generation (RAG) retrieves relevant source material and supplies it to the model along with the question. One common approach uses embeddings for similarity search, but lexical retrieval followed by generation is also RAG:
+An LLM generates text from input; it does not automatically know the contents
+of a local dataset. Retrieval-augmented generation (RAG) retrieves relevant
+source material and supplies it to the model along with the question. For
+example, the current optional generation path follows these steps:
 
-1. **Prepare:** Convert suitable records into searchable text, retaining identifiers and useful metadata. Split long text into chunks if appropriate.
-2. **Embed and index:** An embedding model converts text into numerical vectors. Store those vectors and their source references in a local index.
-3. **Retrieve:** The application embeds a user's question with a compatible model, then searches the index for similar text.
-4. **Generate:** The application provides the retrieved text and question to a language model, requesting an answer grounded in the sources.
-5. **Evaluate:** Compare answers and retrieved sources with representative questions, including cases where the catalog does not contain the answer.
+1. **Prepare and index:** At startup, the app turns fictional product names,
+   descriptions, and categories into local TF-IDF keyword vectors.
+2. **Retrieve:** The app compares a question with that index and selects up to
+   three matching products, retaining their IDs.
+3. **Generate:** With Azure or Ollama configured, the app sends the question
+   and selected product IDs, names, and descriptions to the model. If search
+   finds no matches, it returns a no-match message without calling the model.
+4. **Evaluate:** Compare the answer and retrieved sources, including questions
+   for which the catalog lacks evidence.
+
+Another common approach uses learned embeddings, numerical representations
+produced by an embedding model, for similarity search. Those are optional:
+lexical retrieval followed by generation is also RAG.
 
 Similarity is not proof of correctness; a model can still invent details. Treat retrieved content as untrusted, preserve source references where possible, and teach the app to acknowledge missing evidence. See [model providers](model-providers.md) before choosing how to run either model.
 
@@ -67,7 +98,7 @@ Start with explicit one-pass RAG because its fixed sequence makes the retrieved 
 
 **Checkpoint:** Trace one question from source record to retrieved context to answer, and explain what data would leave the machine with a cloud provider.
 
-## 3. Build a small ingestion and retrieval slice
+## Explore ingestion and retrieval
 
 The app already creates an in-memory TF-IDF index from the demo catalog or explicitly mapped CSV. After inspecting the real dataset, try a small compatible sample first so indexing failures, duplicates, and retrieval quality are understandable. Decide on a different local index or vector store based on actual requirements rather than assuming a service is needed.
 
@@ -75,7 +106,7 @@ TF-IDF is a lexical vector representation, not a learned embedding model. If you
 
 **Checkpoint:** Given a sample query, inspect the retrieved source references and explain why they are relevant before adding answer generation.
 
-## 4. Add grounded answers and evaluate
+## Explore grounded answers and evaluation
 
 The optional Azure and Ollama paths connect a generation model to retrieved context. Retrieval and generation are separate so they can be tested independently. Try ordinary questions, irrelevant questions, and misleading or missing information. Record what works and where the answer is unsupported; generated citations are not automatically verified.
 
@@ -83,13 +114,13 @@ LangChain provides components for composing model, prompt, and retrieval workflo
 
 **Checkpoint:** Show a grounded answer with its supporting records and an honest response when evidence is unavailable.
 
-## 5. Expose a FastAPI backend
+## Explore the FastAPI backend
 
 FastAPI turns Python functions into HTTP endpoints and validates request and response data. Explore the implemented API's request validation, error handling, and interactive documentation using [How to run](how-to-run.md).
 
 **Checkpoint:** Call the implemented endpoint locally and understand its request, response, and failure cases.
 
-## 6. Build the client
+## Explore the client
 
 React renders a user interface from components; TypeScript adds static types to JavaScript; Vite runs the development server and build tooling; Tailwind supplies utility classes for styling. Together they form the implemented frontend stack.
 
@@ -97,12 +128,17 @@ Use the interface to submit questions, display answers and sources, and observe 
 
 **Checkpoint:** Ask a question from the browser and trace it through the API and retrieval flow.
 
-## 7. Make it repeatable, then learn Docker
+## Make it repeatable, then learn Docker
 
 Add focused tests, document actual setup and run commands, and check that another clean local environment can reproduce the workflow. Review privacy, provider costs, data licensing, and error handling. Basic SQL can be learned when a concrete persistence need arises; a SQL database is not assumed.
 
 Docker packages an application and its runtime into an image that runs as a container. Learn it after the local workflow works; decide then whether containerizing the API, client, or supporting services is useful. Docker is not currently configured or required.
 
-## Next phase: minimal Azure and LangChain RAG (planned)
+## Next phase: a focused generative example (planned)
 
-The existing optional Azure generation path is already a basic RAG flow over TF-IDF results; LangChain, embedding selection, improved evidence handling, and a live Azure check are future work. The [next-phase plan](demo-module/05-next-phase.md) separates concrete checkpoints from open decisions on provider deployment, embeddings and index, citations, safety, and cost. Preserve extractive mode as a no-key baseline, and obtain an explicit choice before transmitting real dataset content or making paid calls.
+The existing optional Azure generation path is already a basic RAG flow over
+TF-IDF results. The [Module 1 charter](module-1-charter.md) prioritizes
+understanding and checking that flow before deciding whether LangChain,
+embeddings, or a different index add value. Preserve extractive mode as a
+no-key baseline, and obtain an explicit choice before transmitting real
+dataset content or making paid calls.
