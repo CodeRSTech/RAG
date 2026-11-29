@@ -28,13 +28,10 @@ theme:
 
 plugins:
   - search
-  - mkdocstrings:
-      handlers:
-        python:
-          paths: [.]
-          options:
-            show_source: true
-            show_root_heading: true
+
+validation:
+  links:
+    anchors: warn
 
 markdown_extensions:
   - admonition
@@ -49,7 +46,11 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.tabbed:
       alternate_style: true
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
   - Start here:
@@ -69,6 +70,6 @@ nav:
       - Model providers and costs: model-providers.md
   - Reference:
       - Frozen checkpoint: checkpoint.md
-      - API reference: api-reference.md
+      - TF-IDF: terms/tf-idf.md
       - Documentation and project practices: project-practices.md
       - Agent change log: agent-changelog.md

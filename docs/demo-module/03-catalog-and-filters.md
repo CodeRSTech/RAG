@@ -4,21 +4,21 @@
 
 ## What is loaded at startup?
 
-[`backend/main.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/master/backend/main.py) creates the app with a FastAPI **lifespan**: code that runs when the server starts and stops. On startup it loads optional local environment settings, selects the generation mode, loads the catalog, and constructs the search index. The frontend can inspect the resulting label, field availability, and mode using `GET /api/catalog`.
+The Module 0 checkpoint's [`backend/main.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py) creates the app with a FastAPI **lifespan**: code that runs when the server starts and stops. Its no-key `backend.demo:app` entry point ignores environment settings and uses the fictional catalog in extractive mode. The separate `backend.main:app` entry point loads optional local settings and selects the configured catalog and generation mode. Both build a search index; the frontend can inspect the resulting label, field availability, and mode using `GET /api/catalog`.
 
-[`backend/catalog.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/master/backend/catalog.py) uses [`backend/demo_products.csv`](https://github.com/CodeRSTech/RAG_Tutorial/blob/master/backend/demo_products.csv) when no custom CSV is configured. Those six records are fictional and intentionally small. A `Product` has an ID, name, description, optional category, price, and sale flag. This is the app's internal model, **not** a claim about the selected Kaggle dataset's columns.
+[`backend/catalog.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/catalog.py) uses [`backend/demo_products.csv`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/demo_products.csv) when no custom CSV is configured. Those six records are fictional and intentionally small. A `Product` has an ID, name, description, optional category, price, and sale flag. This is the app's internal model, **not** a claim about the selected Kaggle dataset's columns.
 
-An explicitly mapped custom CSV is also supported. The loader checks the header, required names and descriptions, IDs, numeric non-negative prices, and recognizable sale flags. It reports invalid input at startup rather than guessing. Optional missing values remain unknown; without an ID mapping, row-based IDs can change when rows are reordered. Follow [How to run](../how-to-run.md) to inspect and map real CSV headers before trying this.
+The checkpoint's optional full app also supports an explicitly mapped custom CSV. The loader checks the header, required names and descriptions, IDs, numeric non-negative prices, and recognizable sale flags. It reports invalid input at startup rather than guessing. Optional missing values remain unknown; without an ID mapping, row-based IDs can change when rows are reordered. See the [checkpoint setup](../checkpoint.md) and [How to run](../how-to-run.md) before trying real data.
 
 ## Follow a filter
 
-In [`frontend/src/App.tsx`](https://github.com/CodeRSTech/RAG_Tutorial/blob/master/frontend/src/App.tsx), the filter form builds URL query parameters only for values supplied, for example:
+In [`frontend/src/App.tsx`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/frontend/src/App.tsx), the filter form builds URL query parameters only for values supplied, for example:
 
 ```text
 GET /api/products?max_price=25&on_sale=true
 ```
 
-Vite proxies that request to the `products` handler in [`backend/main.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/master/backend/main.py). FastAPI parses the boolean and non-negative decimal; the handler checks whether the requested fields are mapped. It filters category using case-insensitive exact comparison, sale using the actual boolean, and price using a maximum-inclusive comparison. When a requested value is unknown, the product does not match that condition.
+Vite proxies that request to the `products` handler in [`backend/main.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py). FastAPI parses the boolean and non-negative decimal; the handler checks whether the requested fields are mapped. It filters category using case-insensitive exact comparison, sale using the actual boolean, and price using a maximum-inclusive comparison. When a requested value is unknown, the product does not match that condition.
 
 The response contains the first 50 matching products and the total matching count. React updates its `products` state and renders the cards. An unmapped field causes an HTTP 400; invalid inputs such as a negative price cause HTTP 422. No query is sent to an LLM, no semantic search is performed, and these filters are not LangChain `@tool` calls.
 

@@ -23,6 +23,8 @@ ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 
 
 class ProductOut(BaseModel):
+    """Product data returned to clients; missing optional values remain null."""
+
     model_config = ConfigDict(from_attributes=True)
     id: str
     name: str
@@ -33,21 +35,34 @@ class ProductOut(BaseModel):
 
 
 class Question(BaseModel):
+    """Incoming question, limited to 1-500 characters before whitespace validation."""
+
     question: str = Field(min_length=1, max_length=500)
 
 
 class Answer(BaseModel):
+    """Answer text, selected generation mode, and retrieved product sources."""
+
     answer: str
     mode: str
     sources: list[ProductOut]
 
 
 class ProductList(BaseModel):
+    """Up to 50 matching products and the total before the display limit."""
+
     products: list[ProductOut]
     total: int
 
 
 def generate_with_ollama(question: str, products: list[Product], model: str) -> str:
+    """Ask the local Ollama server to answer from retrieved products.
+
+    Sends the question and product IDs, names, and descriptions to localhost.
+    Returns the trimmed response. Network errors, invalid JSON, and empty or
+    invalid response text become HTTP 502. The prompt requests citations but
+    cannot guarantee their accuracy.
+    """
     # Treat catalog text as data and label sources for the model; this does not
     # guarantee that generated claims or citations will be correct.
     context = "\n".join(f"[{p.id}] {p.name}: {p.description}" for p in products)
@@ -76,6 +91,12 @@ def generate_with_ollama(question: str, products: list[Product], model: str) -> 
 
 
 def generate_with_azure(question: str, products: list[Product]) -> str:
+    """Send the question and retrieved product text to the configured Azure deployment.
+
+    The endpoint, deployment, API version, and key come from the environment.
+    Returns the trimmed answer; OpenAI request errors and empty answers become
+    HTTP 502. Remote generation may incur charges and sends catalog text to Azure.
+    """
     context = "\n".join(f"[{p.id}] {p.name}: {p.description}" for p in products)
     client = AzureOpenAI(
         azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
@@ -105,6 +126,11 @@ def generate_with_azure(question: str, products: list[Product]) -> str:
 
 
 def generation_provider() -> str:
+    """Validate provider settings and return extractive, ollama, or azure.
+
+    Raises ValueError for unsupported providers, missing required settings, or
+    an invalid Azure endpoint. Extractive is the no-key default.
+    """
     provider = os.environ.get("GENERATION_PROVIDER", "extractive").strip().lower()
     if provider not in {"extractive", "ollama", "azure"}:
         raise ValueError("GENERATION_PROVIDER must be extractive, ollama, or azure")
@@ -123,8 +149,15 @@ def generation_provider() -> str:
 
 
 def create_app(catalog: Catalog | None = None) -> FastAPI:
+    """Create the API and initialize a catalog and search index at startup.
+
+    An optional catalog allows callers to supply already-loaded data; otherwise
+    startup loads the configured catalog. Invalid provider settings or catalog
+    data fail startup rather than silently switching providers or sources.
+    """
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        """Load configuration and build the in-memory search index once per startup."""
         # Existing environment variables win over the optional local .env file.
         load_dotenv(ENV_PATH, override=False)
         app.state.provider = generation_provider()
@@ -136,6 +169,7 @@ def create_app(catalog: Catalog | None = None) -> FastAPI:
 
     @app.get("/api/catalog")
     def catalog_info(request: APIRequest):
+        """Return the catalog label, product count, mapped fields, and mode."""
         current: Catalog = request.app.state.catalog
         return {"label": current.label, "count": len(current.products),
                 "fields": sorted(current.fields),
@@ -143,6 +177,11 @@ def create_app(catalog: Catalog | None = None) -> FastAPI:
 
     @app.post("/api/ask", response_model=Answer)
     def ask(body: Question, request: APIRequest):
+        """Retrieve products and return excerpts or a provider-generated answer.
+
+        Whitespace-only questions fail with HTTP 422. With no matches the
+        response has no sources and does not invoke a generation provider.
+        """
         question = body.question.strip()
         if not question:
             raise HTTPException(status_code=422, detail="Question must not be blank")
@@ -164,6 +203,12 @@ def create_app(catalog: Catalog | None = None) -> FastAPI:
     @app.get("/api/products", response_model=ProductList)
     def products(request: APIRequest, category: str | None = None,
                  on_sale: bool | None = None, max_price: Decimal | None = Query(default=None, ge=0, allow_inf_nan=False)):
+        """Filter mapped fields exactly and return at most 50 matches plus the total.
+
+        Requested unmapped fields fail with HTTP 400; a blank category or an
+        invalid maximum price fails with HTTP 422. Unknown values do not match
+        a requested filter.
+        """
         current: Catalog = request.app.state.catalog
         for field, requested in (("category", category is not None), ("on_sale", on_sale is not None),
                                  ("price", max_price is not None)):

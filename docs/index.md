@@ -3,7 +3,7 @@
 Learn retrieval and RAG through a local-first product catalog, starting with a
 small working example rather than a framework-heavy setup.
 
-The current app uses a fictional catalog, TF-IDF keyword retrieval, and
+The current app uses a fictional catalog, [TF-IDF keyword retrieval](terms/tf-idf.md), and
 deterministic filters. Its default extractive mode does not call an LLM or
 require an account. Optional Azure and Ollama generation already exist;
 LangChain, learned embeddings, and agents are learning goals, not current
@@ -20,6 +20,6 @@ features.
 - Preview the proposed [Module 1 lessons](module-1-charter.md#planned-lessons):
   compare excerpts with an optional generated recommendation and its sources.
 
-The walkthrough's source links point to the repository's `master` branch.
-They show that branch's current code, which may differ from a deployed site's
-build or the frozen checkpoint.
+The Module 0 walkthrough links to its checkpoint's original source version,
+while the run guide describes the evolving root app. A deployed site may
+reflect a different revision from the current repository.

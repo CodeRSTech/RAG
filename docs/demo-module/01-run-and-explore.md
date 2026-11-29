@@ -1,4 +1,4 @@
-# 1. Run and explore the demo
+# 1. Get started with Ollama on local machine
 
 [Module index](README.md) | Next: [Follow a question](02-question-flow.md)
 
@@ -10,7 +10,7 @@ They are intended for local learning, not an authenticated public deployment.
 Start the backend using:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
 Start the frontend in a second terminal using:
@@ -78,4 +78,5 @@ Set **Maximum price** to `25`, check **Only products on sale**, and choose **App
 
 The app compares stored fields directly. It does not interpret the request with an LLM, and it excludes products whose requested field value is unknown. The filters are independent of the question form.
 
-**Try it:** Search for `reusable travel mug`, then try a word not present in the demo. Explain why a lexical search can return no results even when a human might know a related word.
+???+ success "Try it"
+    Search for `reusable travel mug`, then try a word not present in the demo. Explain why a lexical search can return no results even when a human might know a related word.

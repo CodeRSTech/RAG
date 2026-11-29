@@ -9,7 +9,11 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class Product:
-    """A normalized product; None means an optional source value is unknown."""
+    """A normalized product with an ID, name, description, and optional fields.
+
+    None for category, price, or on_sale means the source value is unknown.
+    Price uses Decimal so filtering does not depend on binary float rounding.
+    """
 
     id: str
     name: str
@@ -21,7 +25,11 @@ class Product:
 
 @dataclass(frozen=True)
 class Catalog:
-    """Products and mapped field names used to enable supported filters."""
+    """Products, mapped field names, and a label identifying their source.
+
+    Mapped fields enable filters, but individual products may still have
+    unknown values for those fields.
+    """
 
     products: list[Product]
     fields: frozenset[str]

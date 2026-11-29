@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-type Product = {
+/** Product returned by the API; null means that an optional value is unknown. */
+export type Product = {
   id: string;
   name: string;
   description: string;
@@ -8,11 +9,20 @@ type Product = {
   price: string | null;
   on_sale: boolean | null;
 };
-type Catalog = { label: string; count: number; fields: string[]; mode: "extractive" | "azure" | "ollama" };
-type Answer = { answer: string; mode: string; sources: Product[] };
-type ProductList = { products: Product[]; total: number };
+/** Catalog metadata and mapped field names used to enable available filters. */
+export type Catalog = { label: string; count: number; fields: string[]; mode: "extractive" | "azure" | "ollama" };
+/** Answer text, generation mode, and the source products returned by search. */
+export type Answer = { answer: string; mode: string; sources: Product[] };
+/** Filtered products and the total before the backend's 50-item limit. */
+export type ProductList = { products: Product[]; total: number };
 
-async function request<T>(url: string, init?: RequestInit): Promise<T> {
+/**
+ * Fetch a JSON API response and surface HTTP errors as readable messages.
+ *
+ * `T` is a compile-time expectation, not runtime response validation. Non-string
+ * error details fall back to the HTTP status; network and JSON errors propagate.
+ */
+export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
@@ -22,7 +32,8 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-function ProductCards({ products }: { products: Product[] }) {
+/** Render source or filter-result cards, omitting unknown optional values. */
+export function ProductCards({ products }: { products: Product[] }) {
   if (!products.length) return <p className="text-sm text-slate-400">No products found.</p>;
   return <ul className="space-y-3">{products.map((product) => (
     <li key={product.id} className="rounded-lg border border-slate-700 bg-slate-900 p-4">
@@ -38,6 +49,12 @@ function ProductCards({ products }: { products: Product[] }) {
   ))}</ul>;
 }
 
+/**
+ * Render the catalog search and filter UI.
+ *
+ * Catalog metadata controls which filters are enabled. Search results and
+ * filter results are independent; both forms share the busy and error state.
+ */
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [question, setQuestion] = useState("");
@@ -50,10 +67,12 @@ export default function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // Load metadata once so the UI can display the catalog and available fields.
     request<Catalog>("/api/catalog").then(setCatalog).catch((err: Error) => setError(err.message));
   }, []);
 
   async function ask(event: FormEvent) {
+    // Search is always performed by the backend before any optional generation.
     event.preventDefault();
     setBusy(true); setError(""); setAnswer(null);
     try {
@@ -66,6 +85,7 @@ export default function App() {
   }
 
   async function filter(event: FormEvent) {
+    // Omit empty fields so the backend only applies explicitly requested filters.
     event.preventDefault();
     setBusy(true); setError(""); setProducts(null);
     const params = new URLSearchParams();

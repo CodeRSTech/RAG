@@ -3,7 +3,7 @@
 This guide explains the implemented tutorial and future learning goals. The app currently loads demo or mapped CSV data, performs local TF-IDF keyword retrieval and deterministic filtering, and optionally generates an answer with Azure or Ollama. The default extracts excerpts without an LLM. See [How to run](how-to-run.md). You can use your existing Python knowledge throughout.
 
 Start with the illustrated [Module 0 walkthrough](demo-module/README.md) to
-follow the actual code and screenshots. Then use the proposed
+follow the checkpoint's code and screenshots. Then use the proposed
 [Module 1 charter](module-1-charter.md) for a lesson-by-lesson path from
 extractive results to an optional model-generated recommendation. Its lessons
 and finish line describe work still to be completed, not a finished course.

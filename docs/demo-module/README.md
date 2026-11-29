@@ -1,6 +1,20 @@
 # Module: How the product demo works
 
-The app is already running: this module explains **why** it works, rather than asking you to build it again. It assumes you know Python, but not React, FastAPI, retrieval, or RAG. The screenshots were captured from the running app with its six fictional products and **extractive** mode enabled; no model was called for them.
+This module explains **why** the initial product demo works, rather than asking
+you to build it again. It assumes you know Python, but not React, FastAPI,
+retrieval, or RAG. The screenshots show the six fictional products in
+**extractive** mode; no model was called for them.
+
+The matching [Module 0 checkpoint](../checkpoint.md) preserves this stage
+independently of the changing root app. Its `backend.demo:app` entry point
+always uses the fictional catalog and extractive mode, ignoring provider and
+catalog settings. Source links in the walkthrough point to the checkpoint at
+its original commit; the maintained checkpoint can receive documented safety
+or reproducibility repairs.
+
+The first lesson currently starts the root app, so its commands may diverge
+from this historical stage as the root evolves. To run the matching snapshot,
+follow the checkpoint setup instead.
 
 ## Units
 
@@ -10,6 +24,12 @@ The app is already running: this module explains **why** it works, rather than a
 4. [Configuration, tests, and limits](04-configuration-and-tests.md) — troubleshooting and the existing optional generation boundary.
 5. [Move toward Module 1](05-next-phase.md) — the proposed next learning outcome and its open decisions.
 
-**Current scope:** the default demo retrieves text and displays excerpts; it does not generate an answer with an LLM. Optional Azure OpenAI and Ollama generation code already exists, but this module's examples stay in the no-key demo. LangChain and an autonomous agent are not part of the current application.
+**Module 0 scope:** the no-key demo retrieves text and displays excerpts; it
+does not generate an answer with an LLM. The checkpoint's separate full app
+also includes optional Azure OpenAI and Ollama paths, but this module's
+examples stay in the no-key demo. LangChain and an autonomous agent are not
+part of the checkpoint.
 
-For exact setup commands, see [How to run](../how-to-run.md). For the larger curriculum, see the [learning path](../learning-path.md).
+For checkpoint setup, see [Run the frozen checkpoint](../checkpoint.md).
+[How to run](../how-to-run.md) describes the evolving root app. For the larger
+curriculum, see the [learning path](../learning-path.md).

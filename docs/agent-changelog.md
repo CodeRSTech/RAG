@@ -5,6 +5,56 @@ decisions, and verification. It is not a complete project release history.
 Entries do not attribute pre-existing user changes to an agent and must not
 contain credentials or private data.
 
+## 2026-11-25: Stage-aware tutorial maintenance
+
+- Removed the generated Python and frontend references and their build tooling;
+  source comments remain, and the lessons retain relevant HTTP explanations.
+- Linked Module 0's matching source examples to its original checkpoint commit,
+  distinguished the checkpoint's no-key and configurable entry points, and
+  documented that the first lesson still uses root-app commands.
+- Added scoped session-start and session-end review guidance, strict anchor
+  checks, and a read-only check of Module 0 lesson order with focused tests.
+  The checks do not infer whether a title matches its intended subject.
+- Verification: strict MkDocs build and navigation tests passed in a fresh
+  documentation-only Python environment; eight distinct checkpoint source
+  targets exist at the linked commit, and two checkpoint no-key/extractive
+  tests passed. The first lesson's Ollama title and extractive-mode content
+  remain an unresolved user decision; the lesson was not changed.
+
+## 2026-11-25: Application documentation and references
+
+- Documented meaningful root backend interfaces and route flows, plus frontend
+  types, components, request handling, and bootstrap without changing runtime
+  logic. Expanded the source-backed backend reference and HTTP route overview.
+- Added a TypeDoc frontend reference to the MkDocs build. The mkdocstrings
+  TypeScript handler was tested first but could not find npm's `.cmd` TypeDoc
+  executable on Windows; the separate TypeDoc site is the approved fallback.
+- Strengthened Copilot documentation guidance and added targeted source and
+  generated-reference checks to the documentation CI job. These checks do
+  not replace a human review for correctness or completeness.
+- Verification: root backend tests, frontend build, strict MkDocs build, and
+  documentation checks passed, including a clean documentation-only Python
+  environment. No model provider or real dataset was contacted.
+
+## 2026-11-25: Mermaid diagram support
+
+- Configured Material's Mermaid fence so triple-backtick `mermaid` blocks
+  render as diagrams, including inside existing callouts.
+- Added an authoring example and documented the browser-side CDN dependency
+  and the limits of a strict site build.
+
+## 2026-11-25: TF-IDF terminology page
+
+- Completed the TF-IDF glossary page with a small illustrative catalog example,
+  the distinction between term frequency and inverse document frequency, and
+  the app's local retrieval flow and limitations.
+- Added the page to the Reference navigation and corrected the Home-page link
+  so it resolves to the new glossary page. No application behavior changed.
+- Verification: `.venv\Scripts\python.exe -m mkdocs build --strict` passed,
+  and whitespace checks passed for the changed documentation files. A
+  repository-wide whitespace check still reports trailing spaces in the
+  pre-existing edits to `docs/how-to-run.md`; those were left unchanged.
+
 ## 2026-11-23: Module 1 learning path foundation
 
 - Aligned the learning path and Module 0 transition with the existing

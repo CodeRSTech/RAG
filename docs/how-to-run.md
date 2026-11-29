@@ -1,13 +1,12 @@
 # How to run
 
-These commands use terminal on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The application uses fictional demo products by default; no model, cloud account, credentials, or downloaded Kaggle data are needed for that mode.
+??? info "These commands use terminal on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The application uses fictional demo products by default; no model, cloud account, credentials, or downloaded Kaggle data are needed for that mode."
 
 ## 1. Install dependencies
 
-In terminal, from the project root, create the environment if it does not
-already exist and install the dependencies:
+From the project root, create the environment if needed and install dependencies:
 
-```shell
+```terminal
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Set-Location frontend
@@ -15,19 +14,19 @@ npm.cmd ci
 Set-Location ..
 ```
 
-Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the terminal `npm.ps1` execution-policy restriction.
+??? info "Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the terminal `npm.ps1` execution-policy restriction."
 
 ## 2. Start the backend and frontend
 
-In the first terminal window, from the project root:
+Start the backend in one terminal. From the project root, run:
 
-```shell
+```terminal
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-In a second terminal window, from the same project root:
+Start the frontend in a second terminal. From the project root, run:
 
-```shell
+```terminal
 Set-Location frontend
 npm.cmd run dev
 ```
@@ -36,19 +35,19 @@ Open the local address printed by Vite (normally `http://127.0.0.1:5173`). Keep 
 
 The React homepage is served by Vite, not FastAPI. Opening `http://127.0.0.1:8000/` returns HTTP 404 with `{"detail":"Not Found"}` because the backend has no `/` route. Use the Vite address for the UI, or `/docs` on port 8000 for the API documentation.
 
-### Port 8000 is already in use
+???+ warning "Port 8000 is already in use"
 
-On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in terminal:
-
-```shell
-Get-NetTCPConnection -LocalPort 8000 -State Listen |
-    Select-Object LocalAddress, LocalPort, OwningProcess
-Get-Process -Id <OwningProcess>
-```
-
-Replace `<OwningProcess>` with the PID from the first command. If it is your existing backend, use it or stop it with Ctrl+C in its terminal before restarting. If it is another application, decide whether to stop it; do not terminate a process without identifying it first. You can also start the backend with `--port 8001`, but the frontend will still send API requests to port 8000 unless you change the proxy target in `frontend\vite.config.ts` and restart Vite.
-
-If you see a startup error about a catalog, provider, or missing package, read the backend terminal error and check the configuration below. The UI displays request errors; it does not silently switch providers.
+    On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in terminal:
+    
+    ```terminal
+    Get-NetTCPConnection -LocalPort 8000 -State Listen |
+        Select-Object LocalAddress, LocalPort, OwningProcess
+    Get-Process -Id <OwningProcess>
+    ```
+    
+    Replace `<OwningProcess>` with the PID from the first command. If it is your existing backend, use it or stop it with Ctrl+C in its terminal before restarting. If it is another application, decide whether to stop it; do not terminate a process without identifying it first. You can also start the backend with `--port 8001`, but the frontend will still send API requests to port 8000 unless you change the proxy target in `frontend\vite.config.ts` and restart Vite.
+    
+    If you see a startup error about a catalog, provider, or missing package, read the backend terminal error and check the configuration below. The UI displays request errors; it does not silently switch providers.
 
 ## 3. Try it
 
@@ -62,7 +61,7 @@ You can keep using extractive mode with no Azure key. For generated answers, cre
 
 Copy the placeholder template from the project root:
 
-```shell
+```terminal
 Copy-Item .env.example .env
 ```
 
@@ -86,7 +85,7 @@ Alternatively, if you have installed and started Ollama and downloaded a suitabl
 
 The chosen Kaggle download was not present at `data\ecommerce` when inspected. See [Dataset choice](dataset-choice.md) to check or download it. List filenames and inspect only the CSV header before mapping fields; for a single CSV file, for example:
 
-```shell
+```terminal
 Get-Content .\data\ecommerce\YOUR_FILE.csv -TotalCount 1
 ```
 
@@ -111,7 +110,7 @@ Restart the backend after changing the file or mapping. Delete the `CATALOG_*` s
 
 From the project root:
 
-```shell
+```terminal
 .\.venv\Scripts\python.exe -m pytest -q
 Set-Location frontend
 npm.cmd run build
