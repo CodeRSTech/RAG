@@ -2,9 +2,18 @@
 
 Azure AI Foundry is the intended hosted option, but the app also runs without an account or key using extractive local retrieval. Optional Azure OpenAI-compatible generation and local Ollama generation are implemented; compare the options based on hardware, quality, privacy, and budget. Running the application and storing its data locally does not require the model itself to run locally. See [How to run](how-to-run.md) for configuration.
 
+The original `/api/ask` route calls Azure OpenAI chat completions directly.
+The newer `/api/rag/ask` route uses LangChain's `AzureChatOpenAI` integration
+with the same Azure endpoint, deployment, key, and API-version settings, then
+exposes three bounded catalog tools to a chat deployment that supports tool
+calling and caps the answer at 512 tokens. It does not create or call the separate
+Azure AI Foundry Agent Service, which has a different hosted agent lifecycle
+and API. Without `GENERATION_PROVIDER=azure`, the new route makes no model
+request and uses deterministic local behavior.
+
 ## Two model jobs in RAG
 
-- **Embeddings** can turn catalog text and questions into vectors used for similarity search. The current app instead uses local TF-IDF keyword vectors, not learned embeddings or remote embedding calls. If learned embeddings are added later, indexing can involve many calls and future questions need compatible embeddings.
+- **Embeddings** can turn catalog text and questions into vectors used for similarity search. The root app instead uses PostgreSQL full-text search, not learned embeddings or remote embedding calls. Module 0 uses local TF-IDF vectors. If learned embeddings are added later, indexing can involve many calls and future questions need compatible embeddings.
 - **Generation** takes the question and retrieved context and produces an answer. Its input includes the retrieved context, not just the user's question.
 
 These can use different providers. A local vector index does not make remote embedding or generation private: the text sent in those requests still leaves your computer. Inspect a provider's data handling, retention, region, and terms before choosing it.
@@ -34,4 +43,10 @@ Before making paid calls:
 
 Keep credentials local and out of Git, logs, screenshots, and shared prompts. Follow the provider's current authentication guidance; use environment variables or a local secrets mechanism rather than hardcoding keys. A `.env` file is sensitive; although the root `.gitignore` excludes it, always verify Git status. Never paste a Kaggle or model-provider key into documentation or chat.
 
-Before enabling Azure generation, agree on what data may be transmitted and review current costs. The app's Azure integration expects an Azure OpenAI-compatible deployment and API; other Foundry model endpoint types are not supported. Compare local options if you want to avoid sending catalog text to a hosted model.
+Before enabling Azure generation or tool calling, agree on what data may be
+transmitted and review current costs. `/api/rag/ask` sends the question and
+bounded tool results to the model; the configured database and its raw JSONB
+records are not sent wholesale. The app's Azure integration expects an Azure
+OpenAI-compatible deployment and API; other Foundry model endpoint types are
+not supported. Compare local options if you want to avoid sending catalog
+text to a hosted model.

@@ -49,6 +49,10 @@ class TutorialNavigationTests(unittest.TestCase):
         self.assertIn("module/README.md: page does not exist",
                       check_sequence(self.docs, self.pages))
 
+    def test_module_name_is_used_for_duplicate_navigation(self):
+        errors = check_sequence(self.docs, [self.pages[0], self.pages[0]], "Module 1")
+        self.assertIn("Module 1 navigation contains duplicate pages.", errors)
+
 
 if __name__ == "__main__":
     unittest.main()

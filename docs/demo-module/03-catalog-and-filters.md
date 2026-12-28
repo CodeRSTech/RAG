@@ -8,7 +8,7 @@ The Module 0 checkpoint's [`backend/main.py`](https://github.com/CodeRSTech/RAG_
 
 [`backend/catalog.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/catalog.py) uses [`backend/demo_products.csv`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/demo_products.csv) when no custom CSV is configured. Those six records are fictional and intentionally small. A `Product` has an ID, name, description, optional category, price, and sale flag. This is the app's internal model, **not** a claim about the selected Kaggle dataset's columns.
 
-The checkpoint's optional full app also supports an explicitly mapped custom CSV. The loader checks the header, required names and descriptions, IDs, numeric non-negative prices, and recognizable sale flags. It reports invalid input at startup rather than guessing. Optional missing values remain unknown; without an ID mapping, row-based IDs can change when rows are reordered. See the [checkpoint setup](../checkpoint.md) and [How to run](../how-to-run.md) before trying real data.
+The checkpoint's optional full app also supports an explicitly mapped custom CSV. The loader checks the header, required names and descriptions, IDs, numeric non-negative prices, and recognizable sale flags. It reports invalid input at startup rather than guessing. Optional missing values remain unknown; without an ID mapping, row-based IDs can change when rows are reordered. See the [checkpoint setup](../checkpoint.md) and its own `.env.example` before trying real data; the root run guide describes the later PostgreSQL app.
 
 ## Follow a filter
 

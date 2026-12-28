@@ -5,6 +5,44 @@ decisions, and verification. It is not a complete project release history.
 Entries do not attribute pre-existing user changes to an agent and must not
 contain credentials or private data.
 
+## Module 1: PostgreSQL-first catalog and walkthrough
+
+- Unified root catalog routes and tool lookups on required PostgreSQL, with
+  startup validation, bounded full-text search, an empty-catalog state, and
+  explicit rejection of the removed sale filter. The historical Module 0
+  checkpoint was not changed.
+- Added Module 1 lessons and an independent source checkpoint; updated root
+  setup, historical run instructions, navigation checks, and CI. The checkpoint
+  contains no dataset or database and uses an external JSONL path.
+- Verification: root and Module 1 checkpoint each passed 33 offline backend
+  tests and frontend builds; the Module 0 checkpoint passed 11 tests. Strict
+  MkDocs, both navigation checks, and six navigation-check tests passed.
+  The first 200 hardware lines were streamed and normalized without printing
+  records. No live PostgreSQL server was available on the checked local port;
+  real ingestion, startup, SQL behavior, and live Azure remain unverified.
+- Existing user changes, including the Module 0 lesson title discrepancy and
+  pre-existing run-guide whitespace, were retained.
+
+## 2026-12-06: Bounded PostgreSQL and tool-calling Module 1 path
+
+- Added line-by-line JSONL normalization and a batch-upsert loader with a
+  200-line default, explicit `--limit 0` streaming, malformed-line summaries,
+  and PostgreSQL search/filter indexes.
+- Added optional PostgreSQL query and stats routes, plus a LangChain Azure
+  chat tool loop capped at three calls. The no-Azure path stays deterministic
+  and local; existing routes and the frozen Module 0 checkpoint are unchanged.
+- Added bounded source text, parameterized SQL, mocked database/model tests,
+  and UI entry points. Updated the run guide, provider guidance, Module 1
+  charter, learning path, home page, and environment template. The guide
+  distinguishes Azure OpenAI-compatible chat from Foundry Agent Service.
+- Verification: 26 root pytest tests passed, the frontend production build
+  passed, strict MkDocs and Module 0 navigation checks passed, and all five
+  tutorial-check tests passed. Loader CLI help was checked. No PostgreSQL
+  server, Azure deployment, or full dataset import was used.
+- Known worktree note: `git diff --check` still reports trailing whitespace
+  in pre-existing user edits to `docs/how-to-run.md`; those lines were not
+  reformatted as part of this feature.
+
 ## 2026-11-25: Stage-aware tutorial maintenance
 
 - Removed the generated Python and frontend references and their build tooling;

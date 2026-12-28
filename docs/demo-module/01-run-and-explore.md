@@ -4,13 +4,15 @@
 
 ## Start the Backend + Frontend
 
-Run both servers from the project root, each in its own terminal window.
+Run both servers from `checkpoints\module-0`, each in its own terminal window.
 They are intended for local learning, not an authenticated public deployment.
+First complete the separate environment and frontend dependency setup in
+[Run the frozen checkpoint](../checkpoint.md).
 
 Start the backend using:
 
 ```powershell
-python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn backend.demo:app --host 127.0.0.1 --port 8000
 ```
 
 Start the frontend in a second terminal using:
@@ -50,7 +52,7 @@ npm.cmd run dev
     `frontend\vite.config.ts` and restart Vite.
 
 For dependency installation, stopping the servers, and other troubleshooting,
-see [How to run](../how-to-run.md). No Azure key is needed for the default
+see the [checkpoint guide](../checkpoint.md). No Azure key is needed for the default
 demo. The screenshots below show the fictional demo catalog, not the selected
 Kaggle data.
 

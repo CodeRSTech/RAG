@@ -1,4 +1,4 @@
-"""Check Module 0 lesson navigation without modifying tutorial files."""
+"""Check lesson navigation without modifying tutorial files."""
 
 import re
 import sys
@@ -11,13 +11,13 @@ ROOT = Path(__file__).resolve().parent.parent
 LINK = r"\[[^\]]+\]\(([^)]+)\)"
 
 
-def check_sequence(docs_dir: Path, pages: list[str]) -> list[str]:
+def check_sequence(docs_dir: Path, pages: list[str], module: str = "Module 0") -> list[str]:
     """Compare lesson links to the ordered module pages in MkDocs navigation."""
     errors = []
     if len(pages) < 2:
-        return ["Module 0 navigation must contain an overview and at least one lesson."]
+        return [f"{module} navigation must contain an overview and at least one lesson."]
     if len(set(pages)) != len(pages):
-        errors.append("Module 0 navigation contains duplicate pages.")
+        errors.append(f"{module} navigation contains duplicate pages.")
     overview = docs_dir / pages[0]
     if not overview.is_file():
         errors.append(f"{pages[0]}: page does not exist")
@@ -51,26 +51,29 @@ def check_sequence(docs_dir: Path, pages: list[str]) -> list[str]:
 
 
 def main() -> int:
-    """Load configured Module 0 navigation and print actionable failures."""
+    """Load both configured walkthroughs and print actionable failures."""
     config = load_config(config_file=str(ROOT / "mkdocs.yml"))
-    groups = [entry["Module 0 walkthrough"] for entry in config.nav
-              if isinstance(entry, dict) and "Module 0 walkthrough" in entry]
-    if len(groups) != 1:
-        print("Expected exactly one Module 0 walkthrough navigation group.", file=sys.stderr)
-        return 1
-    try:
-        pages = [next(iter(item.values())) for item in groups[0]]
-    except (AttributeError, StopIteration, TypeError):
-        print("Module 0 navigation must contain named page entries.", file=sys.stderr)
-        return 1
-    if any(not isinstance(page, str) for page in pages):
-        print("Module 0 navigation targets must be page paths.", file=sys.stderr)
-        return 1
-    errors = check_sequence(Path(config.docs_dir), pages)
+    errors = []
+    for module in ("Module 0", "Module 1"):
+        name = f"{module} walkthrough"
+        groups = [entry[name] for entry in config.nav
+                  if isinstance(entry, dict) and name in entry]
+        if len(groups) != 1:
+            errors.append(f"Expected exactly one {name} navigation group.")
+            continue
+        try:
+            pages = [next(iter(item.values())) for item in groups[0]]
+        except (AttributeError, StopIteration, TypeError):
+            errors.append(f"{module} navigation must contain named page entries.")
+            continue
+        if any(not isinstance(page, str) for page in pages):
+            errors.append(f"{module} navigation targets must be page paths.")
+            continue
+        errors.extend(check_sequence(Path(config.docs_dir), pages, module))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("Module 0 lesson navigation matches the configured order.")
+    print("Module 0 and Module 1 lesson navigation matches the configured order.")
     return 0
 
 

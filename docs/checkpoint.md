@@ -1,5 +1,9 @@
 # Frozen Module 0 checkpoint
 
+The later independent Module 1 snapshot is in `checkpoints\module-1`; its
+README explains separate PostgreSQL setup and an external hardware JSONL path.
+It does not contain the dataset or a database.
+
 The repository contains a separate
 [`checkpoints\module-0`](https://github.com/CodeRSTech/RAG_Tutorial/tree/master/checkpoints/module-0)
 copy of the initial full app and its six fictional products. It includes the
@@ -35,3 +39,8 @@ with root changes. Python dependency ranges and evolving toolchains mean that
 long-term reproducibility is not guaranteed. Only the tiny fictional demo data
 is copied: future large datasets stay in the shared, Git-ignored `data`
 directory, and must be inspected and licensed before use.
+
+The checkpoint README's link to the root run guide describes the evolving
+Module 1 app, not the checkpoint's CSV configuration. For the historical
+full app, consult its own `.env.example` and source; its no-key entry point
+above needs no additional settings.

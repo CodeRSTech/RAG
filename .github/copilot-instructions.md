@@ -36,9 +36,9 @@
 
 ## Direction
 
-- Keep development, data storage, and application execution local where practical. Azure AI Foundry is the intended hosted option, but do not require a cloud provider, paid service, or subscription: preserve the no-key local demo.
-- The client stack is React, Vite, TypeScript, and Tailwind CSS. Python 3.12 and FastAPI are used; LangChain remains a learning goal rather than a required dependency.
-- The selected dataset is Kaggle `athulxavier/e-commerce-products-dataset`, intended for `data\ecommerce`. Check that it exists rather than assuming the download succeeded. `data\hardware-catalog` is a separate alternative.
+- Keep development, data storage, and application execution local where practical. Azure AI Foundry is the intended hosted option, but do not require a cloud provider, paid service, or subscription: preserve the no-model-key local path. The root Module 1 app requires PostgreSQL.
+- The client stack is React, Vite, TypeScript, and Tailwind CSS. Python 3.12, FastAPI, and LangChain are used; hosted model calls remain optional.
+- The selected dataset is Kaggle `athulxavier/e-commerce-products-dataset`, intended for `data\ecommerce` as a later goal. Module 1 uses the separate `data\hardware-catalog` JSONL alternative in bounded slices. Check files exist rather than assuming a download succeeded.
 - Target Windows PowerShell for documented local commands. Docker is a later learning goal; do not make it a prerequisite without a decision.
 - Favor simple designs and explain when a framework or database actually adds value. Keep provider-specific behavior behind a clear boundary when the application is implemented.
 

@@ -12,9 +12,8 @@ catalog settings. Source links in the walkthrough point to the checkpoint at
 its original commit; the maintained checkpoint can receive documented safety
 or reproducibility repairs.
 
-The first lesson currently starts the root app, so its commands may diverge
-from this historical stage as the root evolves. To run the matching snapshot,
-follow the checkpoint setup instead.
+The first lesson starts the matching checkpoint rather than the evolving root
+app. Follow the checkpoint setup before starting its servers.
 
 ## Units
 
@@ -22,7 +21,7 @@ follow the checkpoint setup instead.
 2. [Follow a question through the app](02-question-flow.md) — React state, HTTP, Vite, FastAPI, the local index, and source cards.
 3. [Understand catalog data and filters](03-catalog-and-filters.md) — startup, data validation, and deterministic lookup.
 4. [Configuration, tests, and limits](04-configuration-and-tests.md) — troubleshooting and the existing optional generation boundary.
-5. [Move toward Module 1](05-next-phase.md) — the proposed next learning outcome and its open decisions.
+5. [Move toward Module 1](05-next-phase.md) — compare the checkpoint with the database-backed next stage.
 
 **Module 0 scope:** the no-key demo retrieves text and displays excerpts; it
 does not generate an answer with an LLM. The checkpoint's separate full app

@@ -1,6 +1,5 @@
 # How to run
 
-??? info "These commands use terminal on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The application uses fictional demo products by default; no model, cloud account, credentials, or downloaded Kaggle data are needed for that mode."
 
 ## 1. Install dependencies
 
@@ -14,9 +13,48 @@ npm.cmd ci
 Set-Location ..
 ```
 
-??? info "Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the terminal `npm.ps1` execution-policy restriction."
+??? info "Info on running the project"
+    These commands use terminal on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The root app requires a local PostgreSQL catalog and a hardware JSONL slice; no model key or cloud account is needed for extractive mode.
 
-## 2. Start the backend and frontend
+??? info "Info on using the virtual environment and npm"
+    Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the terminal `npm.ps1` execution-policy restriction.
+
+## 2. Prepare PostgreSQL and import a slice
+
+Start a local PostgreSQL server and create a dedicated empty database for
+Module 1 using your existing PostgreSQL setup. If PostgreSQL is not installed,
+see the [official PostgreSQL downloads](https://www.postgresql.org/download/).
+For example, if `psql` is on
+PATH and your local role permits database creation:
+
+```powershell
+psql -U postgres -c "CREATE DATABASE rag_tutorial;"
+```
+
+Copy `.env.example` to `.env` if needed, then set `DATABASE_URL` there to your
+local PostgreSQL connection URL. Use your actual local role and database;
+never commit or share the URL if it contains a password. Shell environment
+variables take precedence over `.env`. Avoid putting passwords into shell
+history; see PostgreSQL's authentication documentation for local options.
+For example, `postgresql://YOUR_ROLE@127.0.0.1:5432/rag_tutorial` omits a
+password; replace the role and use an appropriate local authentication method.
+
+The hardware JSONL is a separate alternative to the selected Kaggle dataset.
+Check the file and review its terms before importing. From the project root:
+
+```powershell
+Test-Path .\data\hardware-catalog\raw\meta_categories\meta_Tools_and_Home_Improvement.jsonl
+.\.venv\Scripts\python.exe scripts\load_jsonl_to_postgres.py --limit 200 --batch-size 50
+```
+
+If the file is elsewhere, provide its actual path using `--input` or set
+`HARDWARE_JSONL_PATH`. The loader creates the table and indexes and upserts
+bounded batches. `--limit` counts physical lines, including invalid or blank
+ones; `--limit 0` explicitly streams to EOF. Reruns update matching IDs but
+do not remove older records. Use a dedicated fresh database to avoid mixing
+catalogs; the application does not verify record provenance.
+
+## 3. Start the backend and frontend
 
 Start the backend in one terminal. From the project root, run:
 
@@ -31,11 +69,18 @@ Set-Location frontend
 npm.cmd run dev
 ```
 
-Open the local address printed by Vite (normally `http://127.0.0.1:5173`). Keep both windows open; press Ctrl+C in each to stop them. Vite forwards `/api` requests to the backend at `127.0.0.1:8000`. FastAPI's interactive endpoint documentation is at `http://127.0.0.1:8000/docs`. These servers are for local learning, not an authenticated public deployment.
+Open the local address printed by Vite (normally `http://127.0.0.1:5173`). 
+Keep both windows open. 
+Vite forwards `/api` requests to the backend at `127.0.0.1:8000`. 
+FastAPI's interactive endpoint documentation is at `http://127.0.0.1:8000/docs`.
 
-The React homepage is served by Vite, not FastAPI. Opening `http://127.0.0.1:8000/` returns HTTP 404 with `{"detail":"Not Found"}` because the backend has no `/` route. Use the Vite address for the UI, or `/docs` on port 8000 for the API documentation.
+??? info "Info on the backend and frontend"
+    These servers are for local learning, not an authenticated public deployment.
+    The React homepage is served by Vite, not FastAPI. 
+    Opening `http://127.0.0.1:8000/` returns HTTP 404 with `{"detail":"Not Found"}` because the backend has no `/` route. 
+    Use the Vite address for the UI, or `/docs` on port 8000 for the API documentation.
 
-???+ warning "Port 8000 is already in use"
+??? warning "Port 8000 is already in use?"
 
     On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in terminal:
     
@@ -49,64 +94,62 @@ The React homepage is served by Vite, not FastAPI. Opening `http://127.0.0.1:800
     
     If you see a startup error about a catalog, provider, or missing package, read the backend terminal error and check the configuration below. The UI displays request errors; it does not silently switch providers.
 
-## 3. Try it
+## 4. Try it
 
-Ask questions such as **"Which products help organize my desk?"**, **"Is there a reusable travel mug?"**, or **"Which backpack has a laptop compartment?"** The default index ranks overlapping words, so rephrase if it finds no matching terms. In extractive mode, the "answer" is explicitly labeled as catalog excerpts, not generated prose; the displayed product IDs identify the sources.
+Check that the banner says **PostgreSQL catalog** and shows the imported count.
+Try terms from your own slice. PostgreSQL full-text ranking differs from Module
+0's TF-IDF and can miss synonyms. In extractive mode, the answer is explicitly
+labeled as catalog excerpts, not generated prose; product IDs identify sources.
 
-In **Filter products**, try category `Office`, maximum price `25`, or the sale checkbox. Filters are exact conditions over available fields, not model-directed tools. Unknown values do not match a filter. The first 50 results and the total matching count are shown.
+In **Filter products**, try an exact category or maximum price. Unknown values
+do not match a filter. The first 50 results and total matching count are shown.
+The old `on_sale` filter is unsupported and returns HTTP 400 if sent.
 
-## 4. Optional: Azure OpenAI in Microsoft Foundry
+From another PowerShell window, try the API without a model:
 
-You can keep using extractive mode with no Azure key. For generated answers, create an Azure resource and deploy a model that supports Azure OpenAI chat completions. A Foundry project alone does not necessarily mean a compatible model deployment is ready. Follow the [Microsoft Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview) for current deployment, endpoint, API-version, region, access, and quota details.
-
-Copy the placeholder template from the project root:
-
-```terminal
-Copy-Item .env.example .env
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/api/catalog
+Invoke-RestMethod "http://127.0.0.1:8000/api/db/products?query=tool&top_k=3"
+Invoke-RestMethod http://127.0.0.1:8000/api/db/stats
+$body = @{ question = "tool" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/rag/ask -ContentType "application/json" -Body $body
 ```
 
-Edit `.env` **locally**, replacing placeholders with your resource endpoint, API key, deployment name (not necessarily the model name), and an API version supported by your deployment:
+An empty initialized catalog starts successfully and shows zero rows; import
+and reload to use it. Missing configuration, unreachable PostgreSQL, or a
+missing table prevents startup with an error. If a running database becomes
+unavailable, affected endpoints return HTTP 503 rather than switching data.
 
-```dotenv
-GENERATION_PROVIDER=azure
-AZURE_OPENAI_ENDPOINT=https://YOUR-RESOURCE.openai.azure.com/
-AZURE_OPENAI_API_KEY=YOUR_API_KEY
-AZURE_OPENAI_DEPLOYMENT=YOUR_DEPLOYMENT_NAME
-AZURE_OPENAI_API_VERSION=2024-10-21
-```
+### Optional Azure OpenAI in Microsoft Foundry
 
-The version shown is an example, not a guarantee of support for every deployment; check current Microsoft guidance. Restart the backend after changes. On startup, `python-dotenv` reads the root `.env` into the backend process; existing environment variables take precedence. The frontend never needs the key. `GENERATION_PROVIDER=extractive` restores no-key mode; remove or change any overriding shell environment variable as needed.
+??? example "Optional: Azure OpenAI in Microsoft Foundry"
 
-**Privacy and cost:** Azure receives the question and up to three retrieved product names, descriptions, and IDs for each matching question. Review the data and provider terms before using real catalog data. Calls may be billed; check current pricing, deployment quotas, credits, and budget alerts in [Model providers and costs](model-providers.md). Keep `.env` private, never share it or commit it, and rotate a key in Azure if it is exposed. `.gitignore` excludes `.env`, but check Git status before committing. The app requires the Azure OpenAI-compatible endpoint and chat-completions API; other Foundry endpoint types need a different integration.
+    You can keep using extractive mode with no Azure key. For generated answers, create an Azure resource and deploy a model that supports Azure OpenAI chat completions. A Foundry project alone does not necessarily mean a compatible model deployment is ready. Follow the [Microsoft Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview) for current deployment, endpoint, API-version, region, access, and quota details.
+    
+    If you have not already created `.env`, copy the placeholder template from
+    the project root. Do not overwrite an existing configuration:
+    
+    ```terminal
+    if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+    ```
+    
+    Edit `.env` **locally**, replacing placeholders with your resource endpoint, API key, deployment name (not necessarily the model name), and an API version supported by your deployment:
+    
+    ```dotenv
+    GENERATION_PROVIDER=azure
+    AZURE_OPENAI_ENDPOINT=https://YOUR-RESOURCE.openai.azure.com/
+    AZURE_OPENAI_API_KEY=YOUR_API_KEY
+    AZURE_OPENAI_DEPLOYMENT=YOUR_DEPLOYMENT_NAME
+    AZURE_OPENAI_API_VERSION=2024-10-21
+    ```
+    
+    The version shown is an example, not a guarantee of support for every deployment; check current Microsoft guidance. Restart the backend after changes. On startup, `python-dotenv` reads the root `.env` into the backend process; existing environment variables take precedence. The frontend never needs the key. `GENERATION_PROVIDER=extractive` restores no-key mode; remove or change any overriding shell environment variable as needed.
+    
+    **Privacy and cost:** The existing `/api/ask` route sends the question and up to three retrieved product names, descriptions, and IDs to Azure. The `/api/rag/ask` route sends the question and only the bounded results returned by its tools. Review the data and provider terms before using real catalog data. Calls may be billed; check current pricing, deployment quotas, credits, and budget alerts in [Model providers and costs](model-providers.md). Keep `.env` private, never share it or commit it, and rotate a key in Azure if it is exposed. `.gitignore` excludes `.env`, but check Git status before committing. The app requires the Azure OpenAI-compatible endpoint and chat-completions API; other Foundry endpoint types need a different integration.
+    
+    Alternatively, if you have installed and started Ollama and downloaded a suitable local model, set `GENERATION_PROVIDER=ollama` and `OLLAMA_MODEL` to that model's name in `.env`, then restart the backend. Requests go to `127.0.0.1:11434`; choose a local model, not an Ollama cloud model, for local inference.
 
-Alternatively, if you have installed and started Ollama and downloaded a suitable local model, set `GENERATION_PROVIDER=ollama` and `OLLAMA_MODEL` to that model's name in `.env`, then restart the backend. Requests go to `127.0.0.1:11434`; choose a local model, not an Ollama cloud model, for local inference.
-
-## 5. Optional: use your CSV
-
-The chosen Kaggle download was not present at `data\ecommerce` when inspected. See [Dataset choice](dataset-choice.md) to check or download it. List filenames and inspect only the CSV header before mapping fields; for a single CSV file, for example:
-
-```terminal
-Get-Content .\data\ecommerce\YOUR_FILE.csv -TotalCount 1
-```
-
-Replace `YOUR_FILE.csv` with the actual filename. The following **example mapping** uses placeholder column names, not claims about the Kaggle schema. Choose real header names and a real CSV path after inspection. Put the mapping in `.env` or set the variables in the backend shell:
-
-```dotenv
-CATALOG_CSV=data/ecommerce/YOUR_FILE.csv
-CATALOG_COLUMN_NAME=YOUR_NAME_COLUMN
-CATALOG_COLUMN_DESCRIPTION=YOUR_DESCRIPTION_COLUMN
-# Optional, only if these columns exist and have compatible values:
-CATALOG_COLUMN_ID=YOUR_ID_COLUMN
-CATALOG_COLUMN_CATEGORY=YOUR_CATEGORY_COLUMN
-CATALOG_COLUMN_PRICE=YOUR_PRICE_COLUMN
-CATALOG_COLUMN_ON_SALE=YOUR_SALE_COLUMN
-```
-
-Remove unused optional mapping lines rather than leaving placeholders. Paths are relative to the backend's current working directory (the project root in the commands above). CSV must have a unique header, UTF-8 encoding, and nonempty name and description in each row. Mapped IDs must be unique and nonempty; without an ID column, row numbers are used and can change if the file changes. Prices must be plain non-negative numbers without currency symbols; sale flags accept true/false, yes/no, or 1/0 (case-insensitive). Empty optional values are unknown, not false. The app reports invalid data at startup; it does not guess schemas or automatically convert dataset formats.
-
-Restart the backend after changing the file or mapping. Delete the `CATALOG_*` settings to return to the demo. This simple in-memory index is intended for small datasets and may be slow or use substantial memory for a large Kaggle file. Review dataset terms before sharing or sending data remotely.
-
-## 6. Run checks
+## 5. Run checks
 
 From the project root:
 
@@ -117,4 +160,7 @@ npm.cmd run build
 Set-Location ..
 ```
 
-Tests use the demo catalog and mock the Azure generation boundary; they do not call Azure or verify a live deployment. The separate [Module 0 checkpoint](checkpoint.md) has its own setup and tests. Docker and a production deployment are not implemented.
+??? info "Info on the checks"
+    Tests use synthetic JSONL and mock database and Azure calls; they do not read the large dataset, contact Azure, or verify a live deployment.
+    The separate [Module 0 checkpoint](checkpoint.md) has its own setup and tests.
+    Docker and a production deployment are not implemented.

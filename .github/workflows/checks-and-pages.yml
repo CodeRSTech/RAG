@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        directory: [".", "checkpoints/module-0"]
+        directory: [".", "checkpoints/module-0", "checkpoints/module-1"]
     defaults:
       run:
         working-directory: ${{ matrix.directory }}

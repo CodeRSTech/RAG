@@ -63,6 +63,12 @@ nav:
       - Catalog and filters: demo-module/03-catalog-and-filters.md
       - Configuration and tests: demo-module/04-configuration-and-tests.md
       - Moving to Module 1: demo-module/05-next-phase.md
+  - Module 1 walkthrough:
+      - Overview: module-1/README.md
+      - Prepare and import: module-1/01-prepare-and-import.md
+      - Search and filter: module-1/02-search-and-filter.md
+      - Ask with tools: module-1/03-ask-with-tools.md
+      - Check and next: module-1/04-check-and-next.md
   - Learning:
       - Learning path: learning-path.md
       - Module 1 charter: module-1-charter.md

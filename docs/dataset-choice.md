@@ -22,7 +22,12 @@ For a lightweight filename listing after the directory exists:
 Get-ChildItem .\data\ecommerce -File -Recurse | Select-Object FullName, Length
 ```
 
-The actual file format and columns have not yet been verified here. Review the dataset's license and terms, and decide what may be retained or sent to a model provider before processing or redistribution. Downloaded data and generated indexes should stay out of Git unless explicitly approved; check `git status --short` even though `data/` is ignored. The app starts with fictional demo data and supports explicitly mapped CSVs; see [How to run](how-to-run.md).
+The actual Kaggle file format and columns have not yet been verified here.
+Review its license and terms before processing or redistribution. Module 1
+uses the separate hardware JSONL below, not the Kaggle download; the Kaggle
+dataset remains a later goal. Downloaded data and generated indexes should
+stay out of Git unless explicitly approved; check `git status --short` even
+though `data/` is ignored. See [How to run](how-to-run.md).
 
 ## Alternatives
 
