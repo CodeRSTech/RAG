@@ -1,18 +1,17 @@
 """Check lesson navigation without modifying tutorial files."""
 
+import json
 import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-
-from mkdocs.config import load_config
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK = r"\[[^\]]+\]\(([^)]+)\)"
 
 
 def check_sequence(docs_dir: Path, pages: list[str], module: str = "Module 0") -> list[str]:
-    """Compare lesson links to the ordered module pages in MkDocs navigation."""
+    """Compare lesson links to the ordered module pages in site navigation."""
     errors = []
     if len(pages) < 2:
         return [f"{module} navigation must contain an overview and at least one lesson."]
@@ -52,24 +51,23 @@ def check_sequence(docs_dir: Path, pages: list[str], module: str = "Module 0") -
 
 def main() -> int:
     """Load both configured walkthroughs and print actionable failures."""
-    config = load_config(config_file=str(ROOT / "mkdocs.yml"))
+    navigation = json.loads((ROOT / "docs-site" / "navigation.json").read_text(encoding="utf-8"))
     errors = []
     for module in ("Module 0", "Module 1"):
         name = f"{module} walkthrough"
-        groups = [entry[name] for entry in config.nav
-                  if isinstance(entry, dict) and name in entry]
+        groups = [entry["items"] for entry in navigation if entry.get("label") == name]
         if len(groups) != 1:
             errors.append(f"Expected exactly one {name} navigation group.")
             continue
         try:
-            pages = [next(iter(item.values())) for item in groups[0]]
-        except (AttributeError, StopIteration, TypeError):
+            pages = [item["page"] for item in groups[0]]
+        except (KeyError, TypeError):
             errors.append(f"{module} navigation must contain named page entries.")
             continue
         if any(not isinstance(page, str) for page in pages):
             errors.append(f"{module} navigation targets must be page paths.")
             continue
-        errors.extend(check_sequence(Path(config.docs_dir), pages, module))
+        errors.extend(check_sequence(ROOT / "docs", pages, module))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

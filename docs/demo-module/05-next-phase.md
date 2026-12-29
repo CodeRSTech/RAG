@@ -1,3 +1,6 @@
+---
+title: "5. Moving from Module 0 to Module 1"
+---
 # 5. Moving from Module 0 to Module 1
 
 [Module index](README.md) | Previous: [Configuration and tests](04-configuration-and-tests.md)

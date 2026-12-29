@@ -1,3 +1,6 @@
+---
+title: "How to run"
+---
 # How to run
 
 
@@ -5,7 +8,7 @@
 
 From the project root, create the environment if needed and install dependencies:
 
-```terminal
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Set-Location frontend
@@ -13,31 +16,87 @@ npm.cmd ci
 Set-Location ..
 ```
 
-??? info "Info on running the project"
-    These commands use terminal on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The root app requires a local PostgreSQL catalog and a hardware JSONL slice; no model key or cloud account is needed for extractive mode.
+<details>
+<summary>Info on running the project</summary>
 
-??? info "Info on using the virtual environment and npm"
-    Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the terminal `npm.ps1` execution-policy restriction.
+These commands use terminal on Windows and start in the project root. Python 3.12 and Node.js with npm are required. The existing `.venv` is used below; npm is provided with Node.js. The root app requires a local PostgreSQL catalog and a hardware JSONL slice; no model key or cloud account is needed for extractive mode.
+
+
+</details>
+
+<details>
+<summary>Info on using the virtual environment and npm</summary>
+
+Calling the virtual environment's Python directly avoids activation and execution-policy issues. Alternatively, `.\.venv\Scripts\Activate.ps1` activates it for the current shell if your policy allows it. `npm.cmd` avoids the terminal `npm.ps1` execution-policy restriction.
+
+
+</details>
 
 ## 2. Prepare PostgreSQL and import a slice
 
-Start a local PostgreSQL server and create a dedicated empty database for
-Module 1 using your existing PostgreSQL setup. If PostgreSQL is not installed,
-see the [official PostgreSQL downloads](https://www.postgresql.org/download/).
-For example, if `psql` is on
-PATH and your local role permits database creation:
+Install and start a local PostgreSQL server if needed; see the
+[official PostgreSQL downloads](https://www.postgresql.org/download/).
+On Windows, check the service from PowerShell:
 
 ```powershell
-psql -U postgres -c "CREATE DATABASE rag_tutorial;"
+Get-Service | Where-Object { $_.Name -match 'postgres' } | Select-Object Name, Status
 ```
 
-Copy `.env.example` to `.env` if needed, then set `DATABASE_URL` there to your
-local PostgreSQL connection URL. Use your actual local role and database;
-never commit or share the URL if it contains a password. Shell environment
-variables take precedence over `.env`. Avoid putting passwords into shell
-history; see PostgreSQL's authentication documentation for local options.
-For example, `postgresql://YOUR_ROLE@127.0.0.1:5432/rag_tutorial` omits a
-password; replace the role and use an appropriate local authentication method.
+The installed service should be running. If it is stopped, start it using
+Windows Services; if no service appears, finish PostgreSQL server setup.
+pgAdmin can also create the database below, but the Python app still needs
+its own connection setting.
+
+Create a dedicated empty database. This example uses the `postgres` role and
+the default local port; substitute your role if it can create databases.
+Enter its password at the prompt, not in the command:
+
+```powershell
+psql -h 127.0.0.1 -U postgres -d postgres -c "CREATE DATABASE rag_tutorial;"
+```
+
+If PowerShell cannot find `psql`, use the executable in your PostgreSQL
+installation instead. For example, for version 19 at the default path:
+
+```powershell
+& 'C:\Program Files\PostgreSQL\19\bin\psql.exe' -h 127.0.0.1 -U postgres -d postgres -c "CREATE DATABASE rag_tutorial;"
+```
+
+Replace `19` and the path with your installed version and location. If the
+database already exists, do not assume it is empty; choose a fresh name and
+use that name in the connection below. A connection-refused error means the
+server is not reachable at that host and port; check that it is running and
+your PostgreSQL installation's port.
+
+From the project root, copy the template only if `.env` does not already
+exist, then open it locally:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+In `.env`, remove the leading `#` from the `DATABASE_URL` example and replace
+`YOUR_ROLE`, `YOUR_PASSWORD`, and, if necessary, the host, port and database
+name with your local settings. Save the file. `DATABASE_URL` tells the loader
+and backend which database to use. A password in a connection URL must be
+[percent-encoded](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING-URIS)
+when it contains URI-reserved characters. Never commit or share the completed
+URL. Existing shell environment variables override `.env`; check for an
+override with `Test-Path Env:DATABASE_URL` without printing its value.
+
+From the project root, check whether a nonempty connection setting is
+available to the loader, without printing it:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import os; from dotenv import dotenv_values; print('DATABASE_URL is set:', bool(os.environ.get('DATABASE_URL', dotenv_values('.env').get('DATABASE_URL'))))"
+```
+
+This checks only that a value exists, not that it is valid or reachable. If
+the loader reports `provide --dsn or set DATABASE_URL`, configure the value
+as above and check for a shell override. If authentication fails, check the
+role, password and local PostgreSQL authentication settings without sharing
+the connection URL.
 
 The hardware JSONL is a separate alternative to the selected Kaggle dataset.
 Check the file and review its terms before importing. From the project root:
@@ -58,13 +117,13 @@ catalogs; the application does not verify record provenance.
 
 Start the backend in one terminal. From the project root, run:
 
-```terminal
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
 Start the frontend in a second terminal. From the project root, run:
 
-```terminal
+```powershell
 Set-Location frontend
 npm.cmd run dev
 ```
@@ -74,25 +133,35 @@ Keep both windows open.
 Vite forwards `/api` requests to the backend at `127.0.0.1:8000`. 
 FastAPI's interactive endpoint documentation is at `http://127.0.0.1:8000/docs`.
 
-??? info "Info on the backend and frontend"
-    These servers are for local learning, not an authenticated public deployment.
-    The React homepage is served by Vite, not FastAPI. 
-    Opening `http://127.0.0.1:8000/` returns HTTP 404 with `{"detail":"Not Found"}` because the backend has no `/` route. 
-    Use the Vite address for the UI, or `/docs` on port 8000 for the API documentation.
+<details>
+<summary>Info on the backend and frontend</summary>
 
-??? warning "Port 8000 is already in use?"
+These servers are for local learning, not an authenticated public deployment.
+The React homepage is served by Vite, not FastAPI.
+Opening `http://127.0.0.1:8000/` returns HTTP 404 with `{"detail":"Not Found"}` because the backend has no `/` route.
+Use the Vite address for the UI, or `/docs` on port 8000 for the API documentation.
 
-    On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in terminal:
-    
-    ```terminal
-    Get-NetTCPConnection -LocalPort 8000 -State Listen |
-        Select-Object LocalAddress, LocalPort, OwningProcess
-    Get-Process -Id <OwningProcess>
-    ```
-    
-    Replace `<OwningProcess>` with the PID from the first command. If it is your existing backend, use it or stop it with Ctrl+C in its terminal before restarting. If it is another application, decide whether to stop it; do not terminate a process without identifying it first. You can also start the backend with `--port 8001`, but the frontend will still send API requests to port 8000 unless you change the proxy target in `frontend\vite.config.ts` and restart Vite.
-    
-    If you see a startup error about a catalog, provider, or missing package, read the backend terminal error and check the configuration below. The UI displays request errors; it does not silently switch providers.
+
+</details>
+
+<details>
+<summary>Port 8000 is already in use?</summary>
+
+
+On Windows, `WinError 10048` means another process is already listening on the requested address and port. It may be a backend you started earlier. To identify the listener in terminal:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000 -State Listen |
+    Select-Object LocalAddress, LocalPort, OwningProcess
+Get-Process -Id <OwningProcess>
+```
+
+Replace `<OwningProcess>` with the PID from the first command. If it is your existing backend, use it or stop it with Ctrl+C in its terminal before restarting. If it is another application, decide whether to stop it; do not terminate a process without identifying it first. You can also start the backend with `--port 8001`, but the frontend will still send API requests to port 8000 unless you change the proxy target in `frontend\vite.config.ts` and restart Vite.
+
+If you see a startup error about a catalog, provider, or missing package, read the backend terminal error and check the configuration below. The UI displays request errors; it does not silently switch providers.
+
+
+</details>
 
 ## 4. Try it
 
@@ -120,47 +189,32 @@ and reload to use it. Missing configuration, unreachable PostgreSQL, or a
 missing table prevents startup with an error. If a running database becomes
 unavailable, affected endpoints return HTTP 503 rather than switching data.
 
-### Optional Azure OpenAI in Microsoft Foundry
+<span id="optional-azure-openai-in-microsoft-foundry"></span>
 
-??? example "Optional: Azure OpenAI in Microsoft Foundry"
+### Optional model generation
 
-    You can keep using extractive mode with no Azure key. For generated answers, create an Azure resource and deploy a model that supports Azure OpenAI chat completions. A Foundry project alone does not necessarily mean a compatible model deployment is ready. Follow the [Microsoft Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview) for current deployment, endpoint, API-version, region, access, and quota details.
-    
-    If you have not already created `.env`, copy the placeholder template from
-    the project root. Do not overwrite an existing configuration:
-    
-    ```terminal
-    if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-    ```
-    
-    Edit `.env` **locally**, replacing placeholders with your resource endpoint, API key, deployment name (not necessarily the model name), and an API version supported by your deployment:
-    
-    ```dotenv
-    GENERATION_PROVIDER=azure
-    AZURE_OPENAI_ENDPOINT=https://YOUR-RESOURCE.openai.azure.com/
-    AZURE_OPENAI_API_KEY=YOUR_API_KEY
-    AZURE_OPENAI_DEPLOYMENT=YOUR_DEPLOYMENT_NAME
-    AZURE_OPENAI_API_VERSION=2024-10-21
-    ```
-    
-    The version shown is an example, not a guarantee of support for every deployment; check current Microsoft guidance. Restart the backend after changes. On startup, `python-dotenv` reads the root `.env` into the backend process; existing environment variables take precedence. The frontend never needs the key. `GENERATION_PROVIDER=extractive` restores no-key mode; remove or change any overriding shell environment variable as needed.
-    
-    **Privacy and cost:** The existing `/api/ask` route sends the question and up to three retrieved product names, descriptions, and IDs to Azure. The `/api/rag/ask` route sends the question and only the bounded results returned by its tools. Review the data and provider terms before using real catalog data. Calls may be billed; check current pricing, deployment quotas, credits, and budget alerts in [Model providers and costs](model-providers.md). Keep `.env` private, never share it or commit it, and rotate a key in Azure if it is exposed. `.gitignore` excludes `.env`, but check Git status before committing. The app requires the Azure OpenAI-compatible endpoint and chat-completions API; other Foundry endpoint types need a different integration.
-    
-    Alternatively, if you have installed and started Ollama and downloaded a suitable local model, set `GENERATION_PROVIDER=ollama` and `OLLAMA_MODEL` to that model's name in `.env`, then restart the backend. Requests go to `127.0.0.1:11434`; choose a local model, not an Ollama cloud model, for local inference.
+Extractive mode requires no model or key. For the root app's Azure and Ollama
+settings, including what Azure receives and the local-mode differences, see
+[Module 1 model configuration](module-1/03-ask-with-tools.md#optional-model-configuration).
+The shared [Azure](how-to-guides/azure.md) and [Ollama](how-to-guides/ollama.md)
+guides explain provider setup, privacy and cost.
 
 ## 5. Run checks
 
 From the project root:
 
-```terminal
+```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 Set-Location frontend
 npm.cmd run build
 Set-Location ..
 ```
 
-??? info "Info on the checks"
-    Tests use synthetic JSONL and mock database and Azure calls; they do not read the large dataset, contact Azure, or verify a live deployment.
-    The separate [Module 0 checkpoint](checkpoint.md) has its own setup and tests.
-    Docker and a production deployment are not implemented.
+<details>
+<summary>Info on the checks</summary>
+
+Tests use synthetic JSONL and mock database and Azure calls; they do not read the large dataset, contact Azure, or verify a live deployment.
+The separate [Module 0 checkpoint](checkpoint.md) has its own setup and tests.
+Docker and a production deployment are not implemented.
+
+</details>

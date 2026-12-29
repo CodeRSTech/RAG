@@ -1,2 +1,0 @@
-# Documentation tooling is separate from application runtime dependencies.
-mkdocs-material>=9.5,<10

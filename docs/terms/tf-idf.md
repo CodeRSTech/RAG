@@ -1,3 +1,6 @@
+---
+title: "TF-IDF: weighing words for search"
+---
 # TF-IDF: weighing words for search
 
 TF-IDF is short for **term frequency and inverse document frequency**. It is a

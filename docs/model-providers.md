@@ -1,6 +1,9 @@
+---
+title: "Model providers and costs"
+---
 # Model providers and costs
 
-Azure AI Foundry is the intended hosted option, but the app also runs without an account or key using extractive local retrieval. Optional Azure OpenAI-compatible generation and local Ollama generation are implemented; compare the options based on hardware, quality, privacy, and budget. Running the application and storing its data locally does not require the model itself to run locally. See [How to run](how-to-run.md) for configuration.
+Azure AI Foundry is the intended hosted option, but the app also runs without an account or key using extractive local retrieval. Optional Azure OpenAI-compatible generation and local Ollama generation are implemented; compare the options based on hardware, quality, privacy, and budget. Running the application and storing its data locally does not require the model itself to run locally. See the shared [Azure](how-to-guides/azure.md) and [Ollama](how-to-guides/ollama.md) guides, then follow the configuration in your module.
 
 The original `/api/ask` route calls Azure OpenAI chat completions directly.
 The newer `/api/rag/ask` route uses LangChain's `AzureChatOpenAI` integration

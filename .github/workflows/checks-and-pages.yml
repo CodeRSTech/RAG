@@ -46,10 +46,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
       - name: Install documentation dependencies
-        run: python -m pip install -r requirements-docs.txt
+        working-directory: docs-site
+        run: npm ci
       - name: Build documentation
-        run: python -m mkdocs build --strict
+        working-directory: docs-site
+        run: npm run build
+      - name: Test Markdown link mapping
+        working-directory: docs-site
+        run: npm test
+      - name: Check site links and assets
+        run: python scripts/check_site.py
       - name: Check tutorial navigation
         run: python scripts/check_tutorial.py
       - name: Test tutorial navigation check
@@ -58,7 +70,7 @@ jobs:
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: docs-site/dist
 
   deploy:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'

@@ -1,3 +1,6 @@
+---
+title: "2. Follow a question through the app"
+---
 # 2. Follow a question through the app
 
 [Module index](README.md) | Previous: [Run and explore](01-run-and-explore.md) | Next: [Catalog and filters](03-catalog-and-filters.md)
@@ -90,4 +93,4 @@ With an optional Azure or Ollama model configured, the app would instead send th
 
 In both modes, check the separate **Retrieved sources** cards: verify that each cited ID exists there and that the cited text supports each claim. The current app does not automatically verify generated citations or claims. A high retrieval rank or a polished generated answer is not proof of relevance or correctness. Azure and Ollama were **not** used in the screenshots; lexical retrieval followed by model generation is also a form of RAG, and learned embeddings are optional.
 
-**Trace it yourself:** Open the frontend file and locate `ask`, then find `/api/ask` in the backend and `retrieve` in the search file. Identify where the answer and source cards are rendered.
+**Trace it yourself:** Open the frontend file and locate `ask`, then find `/api/ask` in the backend and `retrieve` in the search file. Identify where the answer and source cards are rendered. For React, Vite and FastAPI background, see the [official learning resources](../how-to-guides/learning-resources.md).

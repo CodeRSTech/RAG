@@ -1,3 +1,6 @@
+---
+title: "Module: How the product demo works"
+---
 # Module: How the product demo works
 
 This module explains **why** the initial product demo works, rather than asking

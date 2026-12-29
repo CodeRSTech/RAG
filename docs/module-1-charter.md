@@ -1,3 +1,6 @@
+---
+title: "Module 1: a database-backed catalog RAG app"
+---
 # Module 1: a database-backed catalog RAG app
 
 The [Module 1 walkthrough](module-1/README.md) explains the implemented root

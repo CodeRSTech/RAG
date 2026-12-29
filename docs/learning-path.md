@@ -1,3 +1,6 @@
+---
+title: "Learning path"
+---
 # Learning path
 
 This guide explains the implemented tutorial and future learning goals. The

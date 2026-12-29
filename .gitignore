@@ -3,6 +3,7 @@ data/
 node_modules/
 dist/
 site/
+.astro/
 __pycache__/
 .pytest_cache/
 *.py[cod]

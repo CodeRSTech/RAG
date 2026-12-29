@@ -1,3 +1,6 @@
+---
+title: "1. Get started with Ollama on local machine"
+---
 # 1. Get started with Ollama on local machine
 
 [Module index](README.md) | Next: [Follow a question](02-question-flow.md)
@@ -22,34 +25,44 @@ Set-Location frontend
 npm.cmd run dev
 ```
 
-???+ question "Which address should I open?"
+<details open>
+<summary>Which address should I open?</summary>
 
-    Open the local address printed by Vite (normally
-    `http://127.0.0.1:5173`). Vite serves the React interface and forwards
-    `/api` requests to FastAPI at `127.0.0.1:8000`. If port 5173 is occupied,
-    Vite may print a different port; use the address it prints.
 
-    FastAPI's interactive API documentation is at
-    `http://127.0.0.1:8000/docs`. The backend does not serve the React
-    homepage, so opening `http://127.0.0.1:8000/` returns HTTP 404.
+Open the local address printed by Vite (normally
+`http://127.0.0.1:5173`). Vite serves the React interface and forwards
+`/api` requests to FastAPI at `127.0.0.1:8000`. If port 5173 is occupied,
+Vite may print a different port; use the address it prints.
 
-??? warning "Port 8000 is already in use"
+FastAPI's interactive API documentation is at
+`http://127.0.0.1:8000/docs`. The backend does not serve the React
+homepage, so opening `http://127.0.0.1:8000/` returns HTTP 404.
 
-    On Windows, `WinError 10048` means another process is already listening on
-    the requested address and port. Identify it before deciding whether to
-    stop it:
 
-    ```powershell
-    Get-NetTCPConnection -LocalPort 8000 -State Listen |
-        Select-Object LocalAddress, LocalPort, OwningProcess
-    Get-Process -Id <OwningProcess>
-    ```
+</details>
 
-    Replace `<OwningProcess>` with the PID shown by the first command. If the
-    listener is your existing backend, use it or stop it with Ctrl+C in its
-    terminal. Do not terminate an unidentified process. You can run FastAPI on
-    port 8001, but Vite will still proxy to port 8000 unless you update
-    `frontend\vite.config.ts` and restart Vite.
+<details>
+<summary>Port 8000 is already in use</summary>
+
+
+On Windows, `WinError 10048` means another process is already listening on
+the requested address and port. Identify it before deciding whether to
+stop it:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000 -State Listen |
+    Select-Object LocalAddress, LocalPort, OwningProcess
+Get-Process -Id <OwningProcess>
+```
+
+Replace `<OwningProcess>` with the PID shown by the first command. If the
+listener is your existing backend, use it or stop it with Ctrl+C in its
+terminal. Do not terminate an unidentified process. You can run FastAPI on
+port 8001, but Vite will still proxy to port 8000 unless you update
+`frontend\vite.config.ts` and restart Vite.
+
+
+</details>
 
 For dependency installation, stopping the servers, and other troubleshooting,
 see the [checkpoint guide](../checkpoint.md). No Azure key is needed for the default
@@ -80,5 +93,9 @@ Set **Maximum price** to `25`, check **Only products on sale**, and choose **App
 
 The app compares stored fields directly. It does not interpret the request with an LLM, and it excludes products whose requested field value is unknown. The filters are independent of the question form.
 
-???+ success "Try it"
-    Search for `reusable travel mug`, then try a word not present in the demo. Explain why a lexical search can return no results even when a human might know a related word.
+<details open>
+<summary>Try it</summary>
+
+Search for `reusable travel mug`, then try a word not present in the demo. Explain why a lexical search can return no results even when a human might know a related word.
+
+</details>

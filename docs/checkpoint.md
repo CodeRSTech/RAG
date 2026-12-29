@@ -1,3 +1,6 @@
+---
+title: "Frozen Module 0 checkpoint"
+---
 # Frozen Module 0 checkpoint
 
 The later independent Module 1 snapshot is in `checkpoints\module-1`; its
@@ -14,7 +17,7 @@ for complete setup, configuration, tests, and limitations.
 
 From the repository root in Windows terminal, create a separate environment:
 
-```terminal
+```powershell
 Set-Location .\checkpoints\module-0
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -25,7 +28,7 @@ Set-Location ..
 
 In the checkpoint directory, start the no-key backend:
 
-```terminal
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.demo:app --host 127.0.0.1 --port 8000
 ```
 

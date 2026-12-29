@@ -1,3 +1,6 @@
+---
+title: "3. Catalog data and deterministic filters"
+---
 # 3. Catalog data and deterministic filters
 
 [Module index](README.md) | Previous: [Question flow](02-question-flow.md) | Next: [Configuration and tests](04-configuration-and-tests.md)

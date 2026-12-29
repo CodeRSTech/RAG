@@ -1,3 +1,6 @@
+---
+title: "Product RAG Tutorial"
+---
 # Product RAG Tutorial
 
 Learn retrieval and RAG through a local-first product catalog, starting with a
@@ -20,6 +23,8 @@ services are not required.
   before using real data or hosted models.
 - Explore the implemented app flows in the [Module 1 lessons](module-1/README.md):
   compare excerpts, SQL results, and bounded tool-calling answers with their sources.
+- Browse the [shared how-to guides](how-to-guides/documentation-server.md) and
+  [official learning resources](how-to-guides/learning-resources.md).
 
 The Module 0 walkthrough links to its checkpoint's original source version,
 while the run guide describes the evolving root app. A deployed site may

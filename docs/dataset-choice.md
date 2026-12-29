@@ -1,16 +1,19 @@
+---
+title: "Dataset choice"
+---
 # Dataset choice
 
 The selected dataset is [E-Commerce Products Dataset on Kaggle](https://www.kaggle.com/datasets/athulxavier/e-commerce-products-dataset), identified as `athulxavier/e-commerce-products-dataset`. The intended local destination is `data\ecommerce`. An earlier version of this document incorrectly said option 2 was selected while listing this dataset as option 3.
 
 The download command was run, but `data\ecommerce` was not present in the checkout when this guide was drafted. Check the command's output and your working directory; the relative `-p` path is resolved from the directory in which you run the command. From this project's root, check the destination with:
 
-```terminal
+```powershell
 Test-Path .\data\ecommerce
 ```
 
 If needed, after installing and authenticating the Kaggle CLI using [Kaggle's official instructions](https://github.com/Kaggle/kaggle-api), run the chosen command from the project root:
 
-```terminal
+```powershell
 kaggle datasets download -d athulxavier/e-commerce-products-dataset -p ./data/ecommerce --unzip
 ```
 
@@ -18,7 +21,7 @@ Keep Kaggle credentials local and private. Never copy a token into this reposito
 
 For a lightweight filename listing after the directory exists:
 
-```terminal
+```powershell
 Get-ChildItem .\data\ecommerce -File -Recurse | Select-Object FullName, Length
 ```
 

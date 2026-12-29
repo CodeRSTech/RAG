@@ -1,9 +1,69 @@
+---
+title: "Agent change log"
+---
 # Agent change log
 
 This log records changes made by AI agents so a human can review their scope,
 decisions, and verification. It is not a complete project release history.
 Entries do not attribute pre-existing user changes to an agent and must not
 contain credentials or private data.
+
+## 2026-12-29: Shared how-to guides
+
+- Added a How-to Guides sidebar with shared Azure, Ollama, local Astro server
+  and official learning-resource pages. The existing provider comparison keeps
+  its URL and appears in the new group.
+- Moved module-specific provider settings into the Module 0 and Module 1
+  lessons, preserving their different entry points and local configurations.
+  The root run guide now links to Module 1 instead of duplicating its recipe.
+- Added local documentation-server commands to the README and reconciled the
+  project-practices page. Retained the earlier Azure-section anchor for links.
+- Verification: documentation build, Markdown tests, navigation tests and
+  built-site links passed; the local Astro home and new guide URLs returned
+  HTTP 200. Official resource destinations were checked. The build still
+  reports a large-chunk warning; browser rendering and live model providers
+  were not tested.
+
+## 2026-12-29: Module 1 setup and quick guide
+
+- Made the PostgreSQL and `DATABASE_URL` prerequisites explicit before the
+  import, including Windows service, `psql`, local configuration and connection
+  troubleshooting. Clarified the placeholders in `.env.example`.
+- Added a final no-key Module 1 quick guide, linked it in the lesson sequence
+  and site navigation, and added the general quick-guide rule to the Copilot
+  instructions. Optional provider setup remains in its existing guidance.
+- Verification: imported 200 lines into a fresh user-created local database;
+  checked catalog, search, stats, both answer routes, frontend and proxy over
+  HTTP in local mode. The offline backend tests and frontend build passed.
+  Documentation build, navigation, Markdown and built-site link checks passed.
+  The documentation build still reports a large-chunk warning; browser rendering
+  and optional hosted providers were not checked.
+
+## 2026-12-29: Starlight documentation migration
+
+- Replaced MkDocs with an Astro Starlight site, keeping the lesson files,
+  stage-specific source links, module order, existing page routes, and
+  GitHub Pages deployment. Converted collapsible sections to HTML details and
+  bundled Mermaid locally rather than loading it from a CDN.
+- Added a shared sidebar manifest, Markdown-to-site link mapping, built-site
+  link and asset checks, and focused tests. Updated the local documentation
+  guide and CI; the pre-existing Module 1 work was retained.
+- Verification: clean npm installation, static build, navigation checks, and
+  local HTTP preview. The build warns about a large JavaScript chunk. Mermaid
+  appearance and GitHub Pages deployment were not checked in a browser.
+  Module 0's first lesson still has the pre-existing Ollama title despite its
+  extractive-mode content; its intended title remains a user decision.
+
+## 2026-12-29: Human-readable Copilot instructions
+
+- Reorganized `.github/copilot-instructions.md` into shorter sections and
+  tables, using plain-language examples for tutorial flow, code comments, and
+  multi-line docstrings.
+- Grounded the Module 0 / Module 1 comparison in their current source code.
+  No application behavior or learner-site navigation changed.
+- Verification: checked the examples against both checkpoint sources; the
+  Starlight site build, scoped whitespace check, and Markdown fence checks
+  passed. The site build reported a Vite chunk-size warning.
 
 ## Module 1: PostgreSQL-first catalog and walkthrough
 

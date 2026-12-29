@@ -14,16 +14,34 @@ The default import is intentionally small, and full-text search is not a semanti
 
 ## Guides
 
-- [How to run](docs/how-to-run.md): PowerShell setup, PostgreSQL, bounded JSONL ingestion, optional Azure configuration, API examples, and tests.
+- [How to run](docs/how-to-run.md): PowerShell setup, PostgreSQL, bounded JSONL ingestion, API examples, and tests.
 - [Demo walkthrough](docs/demo-module/README.md): screenshots and a step-by-step explanation of the working UI, backend, search, and filters.
 - [Frozen Module 0 checkpoint](checkpoints/module-0/README.md): an independently runnable copy of the initial app.
 - [Module 1 checkpoint](checkpoints/module-1/README.md): an independent PostgreSQL-backed snapshot without copied dataset files.
-- [Documentation site](docs/project-practices.md): local MkDocs preview and GitHub Pages publishing.
+- [Documentation site](docs/project-practices.md): local Starlight preview and GitHub Pages publishing.
 - [Agent change log](docs/agent-changelog.md): reviewable records of agent-authored changes.
 - [Learning path](docs/learning-path.md): RAG, structured lookup, tool calling, and next steps.
 - [Module 1 walkthrough](docs/module-1/README.md): the database-backed app and tool-calling lessons.
+- [Module 1 quick guide](docs/module-1/05-quick-guide.md): the local no-key commands in order.
 - [Dataset choice](docs/dataset-choice.md): the selected Kaggle dataset and its download command.
 - [Model providers and costs](docs/model-providers.md): local and hosted choices, privacy, and cost controls.
+- [How-to Guides](docs/how-to-guides/documentation-server.md): shared documentation-server and model-provider guidance.
+- [Official learning resources](docs/how-to-guides/learning-resources.md): external tutorials and documentation.
+
+## Run documentation locally
+
+With Node.js 24 and npm installed, run from the repository root in Windows
+PowerShell:
+
+```powershell
+Set-Location docs-site
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open the URL printed by Astro, normally `http://localhost:4321/RAG_Tutorial/`.
+Stop the server with Ctrl+C. See [Run the documentation locally](docs/how-to-guides/documentation-server.md)
+for details; the site no longer uses `mkdocs serve`.
 
 The selected Kaggle dataset remains a later goal. Module 1 uses the separate `data\hardware-catalog` JSONL alternative; verify that it exists and review its terms before use. Docker remains a later learning goal.
 
