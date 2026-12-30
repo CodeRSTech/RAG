@@ -198,6 +198,15 @@ settings, including what Azure receives and the local-mode differences, see
 [Module 1 model configuration](module-1/03-ask-with-tools.md#optional-model-configuration).
 The shared [Azure](how-to-guides/azure.md) and [Ollama](how-to-guides/ollama.md)
 guides explain provider setup, privacy and cost.
+For a comparison of supported and future options, see
+[Choosing your provider](model-providers.md#choosing-your-provider).
+
+The evolving root app also supports **Google Gemini** on both answer routes;
+the frozen checkpoints do not. See the [Gemini guide](how-to-guides/gemini.md)
+and [root-app configuration and restart steps](module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app).
+No Azure configuration changes are required. Approve sending the question and
+selected evidence to Google and review pricing before submitting a question.
+Checking `/api/catalog` only confirms mode selection and makes no model call.
 
 ## 5. Run checks
 
@@ -213,7 +222,7 @@ Set-Location ..
 <details>
 <summary>Info on the checks</summary>
 
-Tests use synthetic JSONL and mock database and Azure calls; they do not read the large dataset, contact Azure, or verify a live deployment.
+Tests use synthetic JSONL and mock database and model calls; they do not read the large dataset, contact hosted providers, or verify a live deployment.
 The separate [Module 0 checkpoint](checkpoint.md) has its own setup and tests.
 Docker and a production deployment are not implemented.
 

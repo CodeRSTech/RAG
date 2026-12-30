@@ -19,7 +19,7 @@ class RAGResult:
     """Answer text, selected provider, and records available as evidence."""
 
     answer: str
-    provider: Literal["local", "azure"]
+    provider: Literal["local", "azure", "gemini"]
     sources: list[dict]
 
 
@@ -159,7 +159,7 @@ def run_local(question: str, tools: CatalogToolset) -> RAGResult:
 
 
 def _langchain_tools(toolset: CatalogToolset) -> list[Any]:
-    """Create the three JSON-schema tools exposed to the Azure chat model."""
+    """Create the three JSON-schema tools exposed to hosted chat models."""
     from langchain_core.tools import tool
 
     @tool

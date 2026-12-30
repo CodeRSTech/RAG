@@ -8,7 +8,8 @@ A local-first product catalog tutorial for a Python developer learning retrieval
 - A React + Vite + TypeScript + Tailwind frontend lets you ask questions, inspect sources, and filter products by category or maximum price.
 - The default **extractive** mode returns matching excerpts without calling an LLM. Optional Azure OpenAI in Microsoft Foundry or local Ollama generation sends the question and retrieved excerpts to a model for an answer. Azure may incur charges.
 - PostgreSQL stores normalized catalog metadata loaded from a bounded hardware JSONL slice. All root catalog endpoints query the same database.
-- `POST /api/rag/ask` demonstrates up to three LangChain tool calls with an Azure OpenAI-compatible deployment. Without Azure selected, it uses deterministic local catalog tools and makes no model request.
+- `POST /api/rag/ask` demonstrates up to three LangChain tool calls with an Azure OpenAI-compatible deployment or the Gemini Developer API. With neither hosted provider selected, it uses deterministic local catalog tools and makes no model request.
+- Google Gemini is an optional **root-app-only** provider for both answer routes. Follow the [Gemini guide](docs/how-to-guides/gemini.md) and [configuration/restart steps](docs/module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app). It sends the question and selected evidence to Google and may incur charges. The Azure implementation and frozen checkpoints are unchanged; direct OpenAI and Anthropic API adapters are not implemented.
 
 The default import is intentionally small, and full-text search is not a semantic embedding model. It can miss relevant synonyms and does not guarantee comprehensive or correct answers. Generated answers need checking against the displayed source records; the application does not validate every generated claim.
 
@@ -24,7 +25,7 @@ The default import is intentionally small, and full-text search is not a semanti
 - [Module 1 walkthrough](docs/module-1/README.md): the database-backed app and tool-calling lessons.
 - [Module 1 quick guide](docs/module-1/05-quick-guide.md): the local no-key commands in order.
 - [Dataset choice](docs/dataset-choice.md): the selected Kaggle dataset and its download command.
-- [Model providers and costs](docs/model-providers.md): local and hosted choices, privacy, and cost controls.
+- [Choosing your provider](docs/model-providers.md): supported and future options, setup links, privacy, and cost controls.
 - [How-to Guides](docs/how-to-guides/documentation-server.md): shared documentation-server and model-provider guidance.
 - [Official learning resources](docs/how-to-guides/learning-resources.md): external tutorials and documentation.
 

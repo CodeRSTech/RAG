@@ -5,8 +5,63 @@ title: "Agent change log"
 
 This log records changes made by AI agents so a human can review their scope,
 decisions, and verification. It is not a complete project release history.
-Entries do not attribute pre-existing user changes to an agent and must not
+Entries do not attribute pre-existing user edits to agents and must not
 contain credentials or private data.
+
+## 2026-12-30: Illustrate the tool question
+
+- Reframed the root-app quick-guide walkthrough around trying a question,
+  included the user-provided screenshot and model name, and described the
+  subsequent steps in provider-neutral language.
+- Verification: documentation build, Markdown tests, tutorial navigation and
+  built-site links passed; no model requests were made.
+
+## 2026-12-30: Explain Gemini tool questions
+
+- Added a root-app Gemini request-flow walkthrough to the Module 1 quick guide,
+  including the three catalog tools, an illustrative statistics exchange,
+  source limitations and a local-only statistics check.
+- Clarified that the guide's POST examples use the selected provider and can
+  send catalog information to a hosted model. Verification: documentation
+  build, Markdown tests, tutorial navigation and built-site links passed; no
+  provider requests were made.
+
+## 2026-12-30: Quick-guide provider table
+
+- Made the root Module 1 `.env` instructions easier to scan and added a table
+  of implemented provider values and unimplemented alternatives, with guide
+  links and a reminder about hosted data sharing and costs.
+- Verification: documentation build, Markdown tests, tutorial navigation,
+  and built-site link checks passed. No provider requests were made.
+
+## 2026-12-30: Gemini and provider choices
+
+- The previous agent's migrated work added a root-app Gemini Developer API
+  adapter for both answer routes, with bounded catalog tools, safe errors,
+  explicit key/model settings, offline tests, and setup guidance. Azure
+  implementation behavior and the frozen checkpoints were left unchanged.
+- Added reserved, clearly unsupported OpenAI, Anthropic, Groq and OpenRouter
+  key placeholders. Put a provider-choice overview before the provider guides
+  in site navigation and linked to official setup pages for future options.
+- Verification: 54 offline backend tests, dependency consistency, frontend
+  build, documentation Markdown tests and build, tutorial navigation, script
+  tests, and built-site links passed. The documentation build still reports a
+  large-chunk warning. Gemini SDK construction and tool binding were checked
+  locally with a fake key; live provider access and answer quality were not
+  tested. No catalog data was sent to a provider.
+
+## 2026-12-30: Azure deployment configuration guidance
+
+- Expanded the shared Azure guide with steps to find the deployment name and
+  a compatible chat-completions API version, while distinguishing these from
+  model labels and generic Foundry endpoints.
+- Linked the Module 1 `.env` recipe to that guidance and warned that the
+  template API version is only an example and `/api/catalog` does not verify a
+  live Azure connection.
+- Verification: documentation Markdown tests (2) and Module 0/1 lesson-order
+  check passed. A site build was not run to avoid changing the pre-existing
+  untracked `docs-site/` directory. No credentials were added; live Azure was
+  not tested.
 
 ## 2026-12-29: Shared how-to guides
 

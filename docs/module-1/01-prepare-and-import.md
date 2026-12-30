@@ -8,7 +8,7 @@ title: "1. Prepare and import"
 ## What goes into the database?
 
 JSONL means one JSON value per line. The hardware catalog file is large, so
-the loader reads one physical line at a time and keeps only one configured
+the loader reads one line at a time and keeps only one configured
 batch of normalized records. For each usable object, `parent_asin` is its
 stable ID; title, searchable text, category, price and ratings are normalized
 when available. The original object is stored in PostgreSQL as `raw_json`.

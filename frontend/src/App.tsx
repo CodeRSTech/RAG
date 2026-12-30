@@ -15,13 +15,13 @@ export type Catalog = {
   label: string;
   count: number;
   fields: string[];
-  mode: "extractive" | "azure" | "ollama";
+  mode: "extractive" | "azure" | "ollama" | "gemini";
   database_available: boolean;
 };
 /** Answer text, generation mode, and the source products returned by search. */
 export type Answer = { answer: string; mode: string; sources: Product[] };
 /** Tool-calling answer, provider label, and database records used as evidence. */
-export type RAGAnswer = { answer: string; provider: "local" | "azure"; sources: Product[] };
+export type RAGAnswer = { answer: string; provider: "local" | "azure" | "gemini"; sources: Product[] };
 /** Filtered products and the total before the backend's 50-item limit. */
 export type ProductList = { products: Product[]; total: number };
 /** Bounded PostgreSQL search results and their full matching count. */
@@ -153,13 +153,13 @@ export default function App() {
       <div className="mt-5 rounded-lg border border-slate-700 bg-slate-900 p-4 text-sm">
         {catalog ? <><strong>{catalog.label}</strong> · {catalog.count} products · {catalog.mode === "extractive"
           ? "Extractive mode: no LLM is generating answers"
-          : `${catalog.mode === "azure" ? "Azure" : "Ollama"} generation enabled`}{catalog.count === 0 && <p className="mt-2">Catalog is empty. Run the bounded JSONL loader, then reload this page.</p>}</> : error ? "Backend unavailable." : "Connecting to backend..."}
+          : `${catalog.mode === "azure" ? "Azure" : catalog.mode === "gemini" ? "Google Gemini" : "Ollama"} generation enabled`}{catalog.count === 0 && <p className="mt-2">Catalog is empty. Run the bounded JSONL loader, then reload this page.</p>}</> : error ? "Backend unavailable." : "Connecting to backend..."}
       </div>
       {error && <p role="alert" className="mt-4 rounded-lg border border-red-500 bg-red-950 p-4 text-red-100">{error}</p>}
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
           <h2 className="text-xl font-semibold">Ask about products</h2>
-          <p className="mt-2 text-sm text-slate-400">The app searches product text first. In extractive mode it shows matching excerpts; Azure or Ollama can optionally generate an answer.</p>
+          <p className="mt-2 text-sm text-slate-400">The app searches product text first. In extractive mode it shows matching excerpts; Gemini, Azure, or Ollama can optionally generate an answer.</p>
           <form onSubmit={ask} className="mt-4 space-y-3">
             <label htmlFor="question" className="block text-sm">Your question</label>
             <input id="question" className="w-full" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={500} required placeholder="Which products help organize my desk?" />
@@ -186,7 +186,7 @@ export default function App() {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
           <h2 className="text-xl font-semibold">Ask with catalog tools</h2>
-          <p className="mt-2 text-sm text-slate-400">Azure mode may call bounded catalog search, product detail, or statistics tools (up to three tool calls). Without Azure, a deterministic local path runs without an LLM.</p>
+          <p className="mt-2 text-sm text-slate-400">Gemini or Azure mode may call bounded catalog search, product detail, or statistics tools (up to three tool calls). Other modes use a deterministic local path without an LLM.</p>
           <form onSubmit={askWithTools} className="mt-4 space-y-3">
             <label htmlFor="rag-question" className="block text-sm">Your tool-calling question</label>
             <input id="rag-question" className="w-full" value={ragQuestion} onChange={(e) => setRagQuestion(e.target.value)} maxLength={500} required placeholder="How many products are in the catalog?" />
