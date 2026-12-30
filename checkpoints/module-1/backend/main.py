@@ -18,6 +18,7 @@ from openai import AzureOpenAI, OpenAIError
 from pydantic import BaseModel, ConfigDict, Field
 
 from .database import catalog_stats, search_products, verify_catalog
+from .gemini import GeminiError, generate_with_gemini, run_gemini
 from .rag import CatalogToolset, run_azure, run_local
 
 logger = logging.getLogger(__name__)
@@ -69,10 +70,10 @@ class RAGSource(BaseModel):
 
 
 class RAGAnswer(BaseModel):
-    """Answer and source records returned by local or Azure tool calling."""
+    """Answer and source records from local tools or a selected hosted model."""
 
     answer: str
-    provider: Literal["local", "azure"]
+    provider: Literal["local", "azure", "gemini"]
     sources: list[RAGSource]
 
 
@@ -170,14 +171,19 @@ def generate_with_azure(question: str, products: list[ProductOut]) -> str:
 
 
 def generation_provider() -> str:
-    """Validate provider settings and return extractive, ollama, or azure.
+    """Validate settings for extractive, ollama, azure, or gemini.
 
     Raises ValueError for unsupported providers, missing required settings, or
     an invalid Azure endpoint. Extractive is the no-key default.
     """
     provider = os.environ.get("GENERATION_PROVIDER", "extractive").strip().lower()
-    if provider not in {"extractive", "ollama", "azure"}:
-        raise ValueError("GENERATION_PROVIDER must be extractive, ollama, or azure")
+    if provider not in {"extractive", "ollama", "azure", "gemini"}:
+        raise ValueError("GENERATION_PROVIDER must be extractive, ollama, azure, or gemini")
+    if provider == "gemini":
+        missing = [key for key in ("GEMINI_API_KEY", "GEMINI_MODEL")
+                   if not os.environ.get(key, "").strip()]
+        if missing:
+            raise ValueError(f"Gemini generation requires environment variables: {', '.join(missing)}")
     if provider == "ollama" and not os.environ.get("OLLAMA_MODEL", "").strip():
         raise ValueError("OLLAMA_MODEL is required for Ollama generation")
     if provider == "azure":
@@ -251,6 +257,12 @@ def create_app() -> FastAPI:
             text = generate_with_ollama(question, products, os.environ["OLLAMA_MODEL"])
         elif mode == "azure":
             text = generate_with_azure(question, products)
+        elif mode == "gemini":
+            try:
+                text = generate_with_gemini(question, products)
+            except GeminiError as exc:
+                logger.warning("Gemini generation failed")
+                raise HTTPException(status_code=502, detail=str(exc)) from None
         else:
             text = "Matching catalog excerpts (not an LLM-generated answer):\n" + "\n".join(
                 f"[{p.id}] {p.name}: {p.description}" for p in products
@@ -309,17 +321,27 @@ def create_app() -> FastAPI:
 
     @app.post("/api/rag/ask", response_model=RAGAnswer)
     def ask_rag(body: Question, request: APIRequest):
-        """Answer using bounded catalog tools, with deterministic local fallback."""
+        """Use bounded hosted tools when selected; otherwise use local routing.
+
+        Gemini/Azure provider failures return 502, not an automatic fallback.
+        A database failure returns 503; blank questions return 422.
+        """
         question = body.question.strip()
         if not question:
             raise HTTPException(status_code=422, detail="Question must not be blank")
         tools = CatalogToolset(request.app.state.database_url)
         try:
-            result = (
-                run_azure(question, tools)
-                if request.app.state.provider == "azure"
-                else run_local(question, tools)
-            )
+            if request.app.state.provider == "gemini":
+                result = run_gemini(question, tools)
+            else:
+                result = (
+                    run_azure(question, tools)
+                    if request.app.state.provider == "azure"
+                    else run_local(question, tools)
+                )
+        except GeminiError as exc:
+            logger.warning("Gemini tool-calling failed")
+            raise HTTPException(status_code=502, detail=str(exc)) from None
         except psycopg.Error as exc:
             logger.warning("RAG database tool failed (%s)", type(exc).__name__)
             raise HTTPException(status_code=503, detail="The catalog database is unavailable; check DATABASE_URL and database availability.") from exc

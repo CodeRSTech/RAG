@@ -68,7 +68,7 @@ for the required settings and restart steps.
 | Value or option | What it does | Implemented? | Guide |
 | --- | --- | --- | --- |
 | `extractive` | Returns catalog excerpts without a language model. | Yes | [Choosing your provider](../model-providers.md#choosing-your-provider) |
-| `gemini` | Uses Google's hosted model for both answer routes. | Yes, root app only | [Gemini](../how-to-guides/gemini.md) |
+| `gemini` | Uses Google's hosted model for both answer routes. | Yes | [Gemini](../how-to-guides/gemini.md) |
 | `azure` | Uses an Azure-hosted model for both answer routes. | Yes | [Azure](../how-to-guides/azure.md) |
 | `ollama` | Uses Ollama for `/api/ask`; the tool route stays local. | Yes | [Ollama](../how-to-guides/ollama.md) |
 | OpenAI, Anthropic, Groq, OpenRouter | Future options; their placeholders do not enable them. | No | [Other providers](../model-providers.md#other-providers) |
@@ -118,9 +118,9 @@ catalog tools** and select **Ask with tools**.
 
 :::note[Info]
 The following example used Gemini's **`gemini-3.5-flash-lite`** model in the
-evolving root app. Answers depend on your imported catalog and
-selected provider. The frozen Module 1 checkpoint does not support this
-provider. Model availability can change; see the [setup guide](../how-to-guides/gemini.md).
+root app. Answers depend on your imported catalog and selected provider.
+The Module 1 checkpoint also supports Gemini. Model availability can change;
+see the [setup guide](../how-to-guides/gemini.md).
 Before using a hosted model, decide what you are willing to share and review
 the provider's terms and costs: questions and tool results leave your machine.
 :::
@@ -218,6 +218,6 @@ Search results depend on the imported slice. The tests use fakes, not the live
 database. For optional model providers and their privacy and cost boundaries,
 see [model providers](../model-providers.md).
 
-For optional Gemini generation in the **root app only**, follow the
+For optional Gemini generation in the root app or Module 1 checkpoint, follow the
 [Gemini configuration and restart steps](03-ask-with-tools.md#gemini-in-the-evolving-root-app)
-after reviewing data sharing and costs. Neither checkpoint has Gemini support.
+after reviewing data sharing and costs. Module 0 does not support Gemini.

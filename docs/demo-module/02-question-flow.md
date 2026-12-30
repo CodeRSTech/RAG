@@ -22,7 +22,7 @@ flowchart LR
 
 ## 1. React captures the question
 
-In [`frontend/src/App.tsx`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/frontend/src/App.tsx), `useState` holds the question, answer, busy state, and errors. A React component is a function that describes what to render; when state changes, React updates the page. The input's `value` is tied to `question`, and `onChange` updates it.
+In [`frontend/src/App.tsx`](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/frontend/src/App.tsx), `useState` holds the question, answer, busy state, and errors. A React component is a function that describes what to render; when state changes, React updates the page. The input's `value` is tied to `question`, and `onChange` updates it.
 
 The form's `ask` handler prevents a normal page reload, sets the busy state, and uses `fetch` through the local `request` helper to POST JSON to `/api/ask`. The helper checks whether the response succeeded; if not, it extracts a readable error when possible. A successful response updates `answer`, so React displays the text and passes its `sources` to `ProductCards`.
 
@@ -30,17 +30,17 @@ The TypeScript `Product` and `Answer` types describe the response shape to the f
 
 ## 2. Vite forwards the request
 
-[`frontend/vite.config.ts`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/frontend/vite.config.ts) maps paths beginning `/api` to `http://127.0.0.1:8000`. The browser makes a same-origin request to Vite, and Vite's **development proxy** forwards it to FastAPI. The browser's Vite port can be 5174 while the backend still listens on 8000. This proxy is a development setup, not an authentication or production deployment solution.
+[`frontend/vite.config.ts`](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/frontend/vite.config.ts) maps paths beginning `/api` to `http://127.0.0.1:8000`. The browser makes a same-origin request to Vite, and Vite's **development proxy** forwards it to FastAPI. The browser's Vite port can be 5174 while the backend still listens on 8000. This proxy is a development setup, not an authentication or production deployment solution.
 
 ## 3. FastAPI validates and routes it
 
-In [`backend/main.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py), the `Question` Pydantic model requires a string with 1 to 500 characters. The `/api/ask` handler additionally strips whitespace and rejects a blank question. Invalid input results in HTTP 422 rather than a successful-looking answer.
+In [`backend/main.py`](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py), the `Question` Pydantic model requires a string with 1 to 500 characters. The `/api/ask` handler additionally strips whitespace and rejects a blank question. Invalid input results in HTTP 422 rather than a successful-looking answer.
 
 At startup, the app stores the loaded catalog and a `ProductSearch` instance in `app.state`. The handler calls `request.app.state.search.retrieve(question)`; the application, not an LLM, decides to run retrieval. It receives up to three products with positive scores.
 
 ## 4. Search the local index
 
-[`backend/search.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/search.py) creates searchable text by joining each product's name, description, and optional category. `TfidfVectorizer(stop_words="english")` turns the catalog's words into numerical vectors: words that occur often in one product but less often across the catalog can carry more weight. It transforms the question with the **same fitted vocabulary**, then uses a dot product of normalized vectors as cosine similarity. Higher scores rank first; ties retain catalog order, and zero-score products are excluded.
+[`backend/search.py`](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/search.py) creates searchable text by joining each product's name, description, and optional category. `TfidfVectorizer(stop_words="english")` turns the catalog's words into numerical vectors: words that occur often in one product but less often across the catalog can carry more weight. It transforms the question with the **same fitted vocabulary**, then uses a dot product of normalized vectors as cosine similarity. Higher scores rank first; ties retain catalog order, and zero-score products are excluded.
 
 This is **lexical** retrieval: it matches words, not meanings learned by an embedding model. It can miss synonyms or choose a partial match. The index is held in memory and rebuilt at backend startup; there is no persisted vector database.
 
@@ -51,7 +51,7 @@ The "Answer (extractive)" heading can sound like an LLM wrote a response. It did
 1. FastAPI validates the submitted string and strips leading and trailing whitespace. A blank result is rejected. It passes the cleaned question to `ProductSearch.retrieve`.
 2. The search transforms the question using the vocabulary and TF-IDF weights fitted to the product text at startup. It compares that query vector with each product vector using cosine similarity. Higher scores come first; ties retain the original catalog order.
 3. Search discards products with scores of zero or less, then returns at most three matches. For `desk organizer` in the fictional demo, the screenshot shows Desk Organizer first and Adjustable Desk Lamp second: both share searchable words with the query. No numerical scores are displayed or needed to format the answer.
-4. In [`backend/main.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py), the extractive branch starts with the literal header `Matching catalog excerpts (not an LLM-generated answer):`. For **each** retrieved product, it appends a newline followed by `[product ID] name: description`.
+4. In [`backend/main.py`](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py), the extractive branch starts with the literal header `Matching catalog excerpts (not an LLM-generated answer):`. For **each** retrieved product, it appends a newline followed by `[product ID] name: description`.
 
 For example, the first product becomes this line in the answer:
 

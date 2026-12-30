@@ -8,11 +8,11 @@ README explains separate PostgreSQL setup and an external hardware JSONL path.
 It does not contain the dataset or a database.
 
 The repository contains a separate
-[`checkpoints\module-0`](https://github.com/CodeRSTech/RAG_Tutorial/tree/master/checkpoints/module-0)
+[`checkpoints\module-0`](https://github.com/CodeRSTech/RAG/tree/master/checkpoints/module-0)
 copy of the initial full app and its six fictional products. It includes the
 original optional providers and CSV mapping, but does not import the evolving
 root app. See its
-[README](https://github.com/CodeRSTech/RAG_Tutorial/blob/master/checkpoints/module-0/README.md)
+[README](https://github.com/CodeRSTech/RAG/blob/master/checkpoints/module-0/README.md)
 for complete setup, configuration, tests, and limitations.
 
 From the repository root in Windows terminal, create a separate environment:

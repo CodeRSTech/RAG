@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent / "docs-site" / "dist"
-BASE = "/RAG_Tutorial/"
+BASE = "/RAG/"
 
 
 class Page(HTMLParser):

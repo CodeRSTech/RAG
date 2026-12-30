@@ -85,7 +85,9 @@ review all documentation and generated artifacts before enabling publication.
 The workflow does not need provider credentials or real datasets.
 
 An action definition is not proof of deployment. Confirm the workflow run and
-Pages URL after enabling it. Module 0 source links target the checkpoint's
+Pages URL after enabling it. The site base is `/RAG/` after the repository
+rename; GitHub may redirect the Pages URL to an account's configured custom
+domain. Module 0 source links target the checkpoint's
 original commit; other pages can describe the evolving root app or proposals.
 
 ## Human-reviewed improvement loop

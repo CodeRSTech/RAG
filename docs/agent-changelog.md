@@ -8,6 +8,21 @@ decisions, and verification. It is not a complete project release history.
 Entries do not attribute pre-existing user edits to agents and must not
 contain credentials or private data.
 
+## 2026-12-30: Refresh Module 1 and rename Pages paths
+
+- Refreshed the independent Module 1 checkpoint with the current Gemini
+  adapter, route handling, frontend, dependencies, and offline tests. Preserved
+  its separate database and environment setup; Module 0 remains unchanged.
+- Updated provider lessons and the documentation site's base and source links
+  for the `RAG` repository name. The site source and the checkpoint's new
+  Gemini files must be added to Git before they can be published.
+- Verification: 54 checkpoint backend tests, checkpoint frontend build,
+  documentation build and Markdown tests, tutorial navigation, and built-site
+  link checks passed. No provider requests were made. The Pages URL redirected
+  to a custom domain and returned 404; the latest remote documentation job
+  failed because its npm cache dependency path was unavailable. Publication
+  and live provider access remain unverified.
+
 ## 2026-12-30: Serve documentation images locally
 
 - Allowed the documentation development server to serve files from the

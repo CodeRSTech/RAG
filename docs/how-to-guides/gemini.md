@@ -4,8 +4,8 @@ title: "Set up Google Gemini"
 # Set up Google Gemini
 
 Google's **Gemini Developer API** lets the application ask a hosted language
-model to write answers. The evolving root app supports it on both question
-routes. Neither frozen checkpoint includes this addition. Azure configuration
+model to write answers. The root app and Module 1 checkpoint support it on both
+question routes. The Module 0 checkpoint does not. Azure configuration
 is separate; you do not need to repair or delete it to choose Gemini.
 
 ## Before enabling requests
@@ -49,7 +49,8 @@ these limits are not a monetary budget or a total request timeout.
    Function calling means the model requests a named operation and the
    application validates and runs it; the model does not directly execute SQL.
 4. Follow [Module 1: Gemini in the evolving root app](../module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app)
-   for the actual environment variables, restart, and checks.
+   for the actual environment variables, restart, and checks, including the
+   separate Module 1 checkpoint configuration.
 
 This integration uses LangChain's `ChatGoogleGenerativeAI` with the Google
 Gen AI SDK and explicitly selects the Developer API, not Vertex AI or an Azure
@@ -59,8 +60,8 @@ endpoint. It does not use Google Search grounding or upload a file/index.
 
 | Symptom | Next check |
 | --- | --- |
-| Startup names a missing Gemini setting | Configure both key and model ID in the root app; restart its backend. |
-| Catalog mode still shows another provider | Check shell/IDE environment overrides and that the restarted process is the root app. |
+| Startup names a missing Gemini setting | Configure both key and model ID in the chosen app's `.env`; restart its backend. |
+| Catalog mode still shows another provider | Check shell/IDE environment overrides and that the intended backend was restarted. |
 | HTTP 502: Gemini request failed | Check API key restrictions, model access/retirement, project quota/billing, and network. Do not paste raw SDK errors or request contents into reports. |
 | HTTP 502: no answer text | A safety block or output limit may have prevented text; check the selected model's requirements and try a permitted small question. |
 | HTTP 502: no evidence or invalid tool arguments | The model did not use an allowed tool correctly; this is reported rather than silently switching providers. |

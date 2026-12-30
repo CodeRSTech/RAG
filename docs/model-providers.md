@@ -11,14 +11,14 @@ answer. A language model can instead write an answer using selected catalog
 text. Choose one based on privacy, model availability, hardware, and cost:
 
 - **Gemini:** hosted Google Developer API; supported by both answer routes in
-  the evolving root app. Start with the [Gemini guide](how-to-guides/gemini.md).
+  the root app and Module 1 checkpoint. Start with the [Gemini guide](how-to-guides/gemini.md).
 - **Azure OpenAI:** hosted Azure deployment; supported by both answer routes.
   Start with the [Azure guide](how-to-guides/azure.md).
 - **Ollama:** can run a model on your machine for `/api/ask`; `/api/rag/ask`
   uses deterministic local tools instead. Start with the
   [Ollama guide](how-to-guides/ollama.md) and choose a local model.
 
-The Gemini integration is not present in the frozen checkpoints. The root
+The Gemini integration is not present in the Module 0 checkpoint. The root
 app and Module 1 checkpoint require PostgreSQL even in extractive mode.
 Each module owns its configuration instructions; follow the links from the
 shared provider guides. Hosted requests send questions and selected catalog
@@ -31,13 +31,12 @@ with the same Azure endpoint, deployment, key, and API-version settings, then
 exposes three bounded catalog tools to a chat deployment that supports tool
 calling and caps the answer at 512 tokens. It does not create or call the separate
 Azure AI Foundry Agent Service, which has a different hosted agent lifecycle
-and API. Without `GENERATION_PROVIDER=azure`, the new route makes no model
-request and uses deterministic local behavior in the frozen Module 1 snapshot.
-The evolving root app additionally supports `GENERATION_PROVIDER=gemini` on
+and API. Without Azure or Gemini selected, the tool route makes no model
+request and uses deterministic local behavior. Module 1 also supports `GENERATION_PROVIDER=gemini` on
 both question routes through the Gemini Developer API. Its separate
 `backend/gemini.py` adapter reuses the bounded catalog tools, with at most three
 tool calls, no automatic model retries, and 1,024 output tokens per response.
-The Azure implementation and both checkpoints are unchanged. See the
+Module 0 does not include Gemini. See the
 [Gemini guide](how-to-guides/gemini.md) and
 [root configuration](module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app).
 

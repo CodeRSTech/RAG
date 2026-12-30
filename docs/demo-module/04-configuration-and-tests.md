@@ -17,7 +17,7 @@ OpenAI-compatible chat-completions deployment; other Foundry endpoint types
 need different integration. Ollama requests the server at `127.0.0.1:11434`,
 but the chosen model itself must also be local to avoid a remote call.
 
-The full checkpoint app loads its own optional `.env` at startup through `python-dotenv`; already-set environment variables take precedence. [`generation_provider`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py) checks the selected mode and required values. Do not copy real keys into documentation, chat, source, or screenshots. `.env` is sensitive even if ignored by Git. Never change provider settings merely to follow the demo screenshots. For setup, privacy, pricing, and credential guidance see [checkpoint setup](../checkpoint.md), [How to run](../how-to-run.md), and [Model providers](../model-providers.md).
+The full checkpoint app loads its own optional `.env` at startup through `python-dotenv`; already-set environment variables take precedence. [`generation_provider`](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/backend/main.py) checks the selected mode and required values. Do not copy real keys into documentation, chat, source, or screenshots. `.env` is sensitive even if ignored by Git. Never change provider settings merely to follow the demo screenshots. For setup, privacy, pricing, and credential guidance see [checkpoint setup](../checkpoint.md), [How to run](../how-to-run.md), and [Model providers](../model-providers.md).
 
 ### Optional model configuration
 
@@ -79,6 +79,6 @@ The app keeps the index and catalog in memory and is aimed at small data; it is 
 
 ## What the tests check
 
-[`tests/test_app.py`](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/tests/test_app.py) covers retrieval and no-match behavior, extractive responses and sources, structured filters and invalid input, CSV mapping and validation, and Azure configuration and dispatch with fakes. The Azure tests do **not** call Azure or prove that a live deployment is configured correctly. There is no browser-automation test suite in the project.
+[`tests/test_app.py`](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/tests/test_app.py) covers retrieval and no-match behavior, extractive responses and sources, structured filters and invalid input, CSV mapping and validation, and Azure configuration and dispatch with fakes. The Azure tests do **not** call Azure or prove that a live deployment is configured correctly. There is no browser-automation test suite in the project.
 
-To check the matching stage, run the commands in the [checkpoint README](https://github.com/CodeRSTech/RAG_Tutorial/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/README.md#optional-configuration-and-checks). The frontend build also runs TypeScript checks. The screenshots in this module document one real browser session, not a substitute for automated frontend tests.
+To check the matching stage, run the commands in the [checkpoint README](https://github.com/CodeRSTech/RAG/blob/35747a507fab21663db54e8d6c48d6357a0a864a/checkpoints/module-0/README.md#optional-configuration-and-checks). The frontend build also runs TypeScript checks. The screenshots in this module document one real browser session, not a substitute for automated frontend tests.

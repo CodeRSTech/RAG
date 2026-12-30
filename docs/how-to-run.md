@@ -201,8 +201,8 @@ guides explain provider setup, privacy and cost.
 For a comparison of supported and future options, see
 [Choosing your provider](model-providers.md#choosing-your-provider).
 
-The evolving root app also supports **Google Gemini** on both answer routes;
-the frozen checkpoints do not. See the [Gemini guide](how-to-guides/gemini.md)
+The root app and Module 1 checkpoint also support **Google Gemini** on both
+answer routes; the Module 0 checkpoint does not. See the [Gemini guide](how-to-guides/gemini.md)
 and [root-app configuration and restart steps](module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app).
 No Azure configuration changes are required. Approve sending the question and
 selected evidence to Google and review pricing before submitting a question.

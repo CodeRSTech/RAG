@@ -22,12 +22,12 @@ LangChain tool schemas to an Azure OpenAI-compatible chat deployment. The model
 may request tools, but the backend validates and executes them, limiting
 execution to three calls. Each search returns at most ten records.
 
-The paragraphs and Azure/Ollama configuration below also describe the frozen
-Module 1 checkpoint. The evolving root app additionally supports
-[Gemini](#gemini-in-the-evolving-root-app), which is not in that snapshot.
+The paragraphs and provider configuration below also describe the independently
+configured Module 1 checkpoint, refreshed to include
+[Gemini](#gemini-in-the-evolving-root-app).
 
-Optional Ollama generation applies to `/api/ask`; the checkpoint's `/api/rag/ask` remains
-deterministic unless Azure is selected. Azure receives the question and
+Optional Ollama generation applies to `/api/ask`; `/api/rag/ask` remains
+deterministic unless Azure or Gemini is selected. Azure receives the question and
 selected context or tool results, may incur charges, and requires a deliberate
 decision to share real catalog content. Review
 [providers and costs](../model-providers.md) before opting in. The integration
@@ -97,9 +97,9 @@ The matching checkpoint tool implementation is
 
 ## Gemini in the evolving root app
 
-**Implemented in the root app only:** Gemini can generate answers for both
-`/api/ask` and `/api/rag/ask`. The existing Azure implementation and the frozen
-checkpoints are unchanged. Gemini's provider adapter is `backend/gemini.py`;
+**Implemented in the root app and Module 1 checkpoint:** Gemini can generate
+answers for both `/api/ask` and `/api/rag/ask`. Module 0 does not support it.
+Gemini's provider adapter is `backend/gemini.py`;
 it reuses the bounded catalog tools defined in `backend/rag.py`.
 
 First review the [Gemini guide](../how-to-guides/gemini.md) for key/model
@@ -118,6 +118,10 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 ```
 
+For the Module 1 checkpoint instead, first follow its README setup, then run
+the same commands from `checkpoints\module-1`. Its virtual environment and
+`.env` are separate from the root app's.
+
 Edit the provider line and add or update these two Gemini settings locally:
 
 ```dotenv
@@ -132,8 +136,8 @@ is assumed. Keep your existing `DATABASE_URL`: PostgreSQL is still required.
 Azure settings can remain in the file; they are not validated or used when
 Gemini is selected. Never share the completed file or put the key in React.
 
-Stop the existing root backend with Ctrl+C in its terminal. In that same
-terminal at the repository root, remove any provider override **if you want
+Stop the chosen backend with Ctrl+C in its terminal. In that same
+terminal at the chosen app's directory, remove any provider override **if you want
 the `.env` choice to apply**, then restart:
 
 ```powershell

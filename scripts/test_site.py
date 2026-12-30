@@ -20,14 +20,14 @@ class SiteLinkTests(unittest.TestCase):
 
     def test_existing_page_fragment_and_asset(self):
         (self.root / "index.html").write_text(
-            '<a href="/RAG_Tutorial/lesson/#next">Next</a><img src="/RAG_Tutorial/image.png">',
+            '<a href="/RAG/lesson/#next">Next</a><img src="/RAG/image.png">',
             encoding="utf-8",
         )
         self.assertEqual(check_site(self.root), [])
 
     def test_missing_fragment_and_asset_are_reported(self):
         (self.root / "index.html").write_text(
-            '<a href="lesson/#missing">Next</a><img src="/RAG_Tutorial/missing.png">',
+            '<a href="lesson/#missing">Next</a><img src="/RAG/missing.png">',
             encoding="utf-8",
         )
         errors = check_site(self.root)

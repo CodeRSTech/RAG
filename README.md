@@ -9,7 +9,7 @@ A local-first product catalog tutorial for a Python developer learning retrieval
 - The default **extractive** mode returns matching excerpts without calling an LLM. Optional Azure OpenAI in Microsoft Foundry or local Ollama generation sends the question and retrieved excerpts to a model for an answer. Azure may incur charges.
 - PostgreSQL stores normalized catalog metadata loaded from a bounded hardware JSONL slice. All root catalog endpoints query the same database.
 - `POST /api/rag/ask` demonstrates up to three LangChain tool calls with an Azure OpenAI-compatible deployment or the Gemini Developer API. With neither hosted provider selected, it uses deterministic local catalog tools and makes no model request.
-- Google Gemini is an optional **root-app-only** provider for both answer routes. Follow the [Gemini guide](docs/how-to-guides/gemini.md) and [configuration/restart steps](docs/module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app). It sends the question and selected evidence to Google and may incur charges. The Azure implementation and frozen checkpoints are unchanged; direct OpenAI and Anthropic API adapters are not implemented.
+- Google Gemini is optional for both answer routes in the root app and Module 1 checkpoint. Follow the [Gemini guide](docs/how-to-guides/gemini.md) and [configuration/restart steps](docs/module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app). It sends the question and selected evidence to Google and may incur charges. Module 0 does not support Gemini; direct OpenAI and Anthropic API adapters are not implemented.
 
 The default import is intentionally small, and full-text search is not a semantic embedding model. It can miss relevant synonyms and does not guarantee comprehensive or correct answers. Generated answers need checking against the displayed source records; the application does not validate every generated claim.
 
@@ -40,7 +40,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the URL printed by Astro, normally `http://localhost:4321/RAG_Tutorial/`.
+Open the URL printed by Astro, normally `http://localhost:4321/RAG/`.
 Stop the server with Ctrl+C. See [Run the documentation locally](docs/how-to-guides/documentation-server.md)
 for details; the site no longer uses `mkdocs serve`.
 

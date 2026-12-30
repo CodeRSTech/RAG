@@ -8,6 +8,8 @@ dataset, database, generated index, or credentials.
 The root [Module 1 walkthrough](../../docs/module-1/README.md) explains the
 flow. This snapshot is intended to preserve its stage; dependency ranges and
 toolchains may still change, so indefinite reproducibility is not guaranteed.
+It was refreshed to include the root app's Gemini provider; it remains
+independently configured and will not update automatically.
 
 ## Setup on Windows
 
@@ -55,9 +57,11 @@ From `checkpoints\module-1`, start the backend:
 In another window, from `checkpoints\module-1\frontend`, run `npm.cmd run dev`
 and open Vite's printed address. Stop another backend using port 8000 first
 or configure both the backend port and the Vite proxy. The default extractive
-provider does not call a model. Azure and Ollama are optional; Azure sends
-questions and bounded product context to the provider and can incur charges.
-Review dataset terms and costs before opting in.
+provider does not call a model. Azure, Gemini, and Ollama are optional; Azure
+and Gemini send questions and bounded product context to a hosted provider and
+can incur charges. Review dataset terms and costs before opting in. For Gemini,
+follow the [configuration steps](../../docs/module-1/03-ask-with-tools.md#gemini-in-the-evolving-root-app)
+using this checkpoint's own directory, virtual environment, and `.env` file.
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/catalog
@@ -75,4 +79,4 @@ Set-Location ..
 ```
 
 Tests use synthetic data and fake database/model calls; they do not prove a
-live PostgreSQL or Azure configuration works.
+live PostgreSQL, Azure, or Gemini configuration works.
