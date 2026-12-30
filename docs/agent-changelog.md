@@ -8,6 +8,16 @@ decisions, and verification. It is not a complete project release history.
 Entries do not attribute pre-existing user edits to agents and must not
 contain credentials or private data.
 
+## 2026-12-30: Serve documentation images locally
+
+- Allowed the documentation development server to serve files from the
+  separate `docs` directory as well as `docs-site`, without disabling Vite's
+  filesystem restrictions. Added an HTTP regression test for the quick-guide
+  screenshot and documented the restart needed after configuration changes.
+- Verification: the new test reproduced HTTP 500 before the fix and passed
+  after it; documentation build, Markdown tests, tutorial navigation and
+  built-site links passed.
+
 ## 2026-12-30: Illustrate the tool question
 
 - Reframed the root-app quick-guide walkthrough around trying a question,
