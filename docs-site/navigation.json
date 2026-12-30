@@ -1,0 +1,59 @@
+[
+  {
+    "label": "Start here",
+    "items": [
+      { "label": "Home", "page": "index.md" },
+      { "label": "Run the app", "page": "how-to-run.md" }
+    ]
+  },
+  {
+    "label": "Module 0 walkthrough",
+    "items": [
+      { "label": "Overview", "page": "demo-module/README.md" },
+      { "label": "Run and explore", "page": "demo-module/01-run-and-explore.md" },
+      { "label": "Follow a question", "page": "demo-module/02-question-flow.md" },
+      { "label": "Catalog and filters", "page": "demo-module/03-catalog-and-filters.md" },
+      { "label": "Configuration and tests", "page": "demo-module/04-configuration-and-tests.md" },
+      { "label": "Moving to Module 1", "page": "demo-module/05-next-phase.md" }
+    ]
+  },
+  {
+    "label": "Module 1 walkthrough",
+    "items": [
+      { "label": "Overview", "page": "module-1/README.md" },
+      { "label": "Prepare and import", "page": "module-1/01-prepare-and-import.md" },
+      { "label": "Search and filter", "page": "module-1/02-search-and-filter.md" },
+      { "label": "Ask with tools", "page": "module-1/03-ask-with-tools.md" },
+      { "label": "Check and next", "page": "module-1/04-check-and-next.md" },
+      { "label": "Quick guide", "page": "module-1/05-quick-guide.md" }
+    ]
+  },
+  {
+    "label": "How-to Guides",
+    "items": [
+      { "label": "Run documentation locally", "page": "how-to-guides/documentation-server.md" },
+      { "label": "Choosing your provider", "page": "model-providers.md" },
+      { "label": "Azure OpenAI", "page": "how-to-guides/azure.md" },
+      { "label": "Google Gemini", "page": "how-to-guides/gemini.md" },
+      { "label": "Ollama", "page": "how-to-guides/ollama.md" },
+      { "label": "Official learning resources", "page": "how-to-guides/learning-resources.md" }
+    ]
+  },
+  {
+    "label": "Learning",
+    "items": [
+      { "label": "Learning path", "page": "learning-path.md" },
+      { "label": "Module 1 charter", "page": "module-1-charter.md" },
+      { "label": "Dataset choice", "page": "dataset-choice.md" }
+    ]
+  },
+  {
+    "label": "Reference",
+    "items": [
+      { "label": "Frozen checkpoint", "page": "checkpoint.md" },
+      { "label": "TF-IDF", "page": "terms/tf-idf.md" },
+      { "label": "Documentation and project practices", "page": "project-practices.md" },
+      { "label": "Agent change log", "page": "agent-changelog.md" }
+    ]
+  }
+]

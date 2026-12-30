@@ -8,6 +8,14 @@ decisions, and verification. It is not a complete project release history.
 Entries do not attribute pre-existing user edits to agents and must not
 contain credentials or private data.
 
+## 2026-12-30: Track the Astro site
+
+- Added the existing Astro site source and npm lockfile to Git. Generated site
+  files and dependencies remain ignored; the unrelated Module 1 checkpoint
+  Gemini files were left untracked.
+- Verification: documentation Markdown tests and the production build passed.
+  The build reported a large-chunk warning.
+
 ## 2026-12-30: Refresh Module 1 and rename Pages paths
 
 - Refreshed the independent Module 1 checkpoint with the current Gemini
