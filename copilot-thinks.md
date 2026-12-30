@@ -5,18 +5,6 @@ improvements, and open questions about the project. It is not part of the
 learner-facing MkDocs site and does not describe implemented behavior. Treat
 ideas here as proposals only; do not implement them unless requested.
 
-## Documentation and publishing
-
-- **Keep MkDocs Material for now.** It is already working and is a good fit
-  for a Python-first tutorial. Improve the learning sequence and explanations
-  before considering a documentation-platform migration.
-- **Organize the guide around how visitors learn.** Make the path from setup,
-  through the working example, to concepts and reference material easy to
-  follow. Label current behavior separately from plans.
-- **Revisit Zensical near Material's announced May 2027 end of life.** Check
-  migration compatibility and maintenance status at that time; a migration
-  is not needed just for novelty.
-
 ## Portfolio presentation
 
 - **Keep future modules manageable.** Give each module one main learner
