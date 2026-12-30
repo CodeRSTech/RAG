@@ -116,12 +116,14 @@ Write a question in **Ask about products** or **Ask with catalog tools**.
 For this example, enter “What kind of products are there?” in **Ask with
 catalog tools** and select **Ask with tools**.
 
-The pictured run used Gemini's **`gemini-3.5-flash-lite`** model in the
-evolving root app. Your answer and counts depend on your imported catalog and
+:::note[Info]
+The following example used Gemini's **`gemini-3.5-flash-lite`** model in the
+evolving root app. Answers depend on your imported catalog and
 selected provider. The frozen Module 1 checkpoint does not support this
 provider. Model availability can change; see the [setup guide](../how-to-guides/gemini.md).
 Before using a hosted model, decide what you are willing to share and review
 the provider's terms and costs: questions and tool results leave your machine.
+:::
 
 ![Ask with catalog tools showing a question about product types and an example answer with category counts](images/ask-with-tools.png)
 
